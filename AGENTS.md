@@ -14,16 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:contact`: `.ct__form` `.ct__status` `data-sent`
-  - `section-script:nav`: `.nav__menu` `.nav__panel` `.nav__close`
-  - `section-script:opening`: `.op__band`
-  - `scene-script:opening`: `.op__view` `.op__photo` `.op__still` `.op__two`
-  - `scene-script:route`: `.rt__stops` `.rt__stop` `.rt__line` `.rt__marker`
-  - `scene-script:journeys`: `.jr__table` `.jr__ticket`
-  - `scene-script:included`: `.in__main` `.in__stub`
-  - `scene-script:private`: `.pv__band` `.pv__ribbon`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Binario Tre` is 11.
 - The h1 is sized from style="--len:12" and the footer wordmark from style="--len:11", the number of characters of the longer title line ("Slow trains." and "Three stops." are 12 each) and of "Binario Tre"; update them when the words change, or the type overflows or leaves gaps.
 - The opening photo exists twice, once full-bleed and once in the carriage window; the opening script clips the full-bleed layer to the window photo's moving box, so change both images together and keep the window photo's box and rounded corners in the CSS.
@@ -42,7 +33,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Plan a private line button in the private hire section: now #contact; owner's target: your group enquiry page.
 - Booking terms link in the footer: now #faq; owner's target: your booking terms page.
 - Send the enquiry button in the contact form: now no submission; a script shows a thank-you line; owner's target: your form service (Formspree, Netlify Forms) or your booking system.
-- The form in `#contact` (fields `name`, `email`, `line`, `month`, `travellers`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `line`, `month`, `travellers`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Binario Tre (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (16, Unsplash: opening 1, route 3, journeys 4, hosts 3, day 3, private 1, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

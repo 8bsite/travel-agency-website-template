@@ -1,6 +1,6 @@
 # Free HTML travel agency website template with scroll animations and no libraries
 
-Travel agency website template: a one-page site for a small group tour operator that sells dated rail journeys, with a three-stop route, four priced lines, a departures table with seats left, a FAQ and an enquiry form, in olive and cream with an amber accent. Its scroll motion runs on CSS, with no JavaScript library.
+This travel agency website template is a single page for a small group tour operator selling dated rail journeys: a three-stop route, four priced lines, a departures table showing seats left, a FAQ and an enquiry form, all in olive and cream with amber as the accent. The scroll motion is plain CSS, and no JavaScript library is involved.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -27,16 +27,16 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. This is a one-page site for <your tour or travel business: the journeys, stops and local hosts, price per person and what is included, departure dates with seats left, group size, office and how to book>. Replace the company, journeys, hosts, departures, prices and contacts first, then the photos. Keep every id, the gate script, the data-8b-section, data-8b-motion and data-8b-items attributes and four tickets; change both --len values with the words. Add no animation library. Never invent prices, dates, licences or contacts; ask me.
 ```
 
-As a travel agency website template for Claude Code, Cursor or Codex, it hands over index.html and AGENTS.md. The [Codex setup for these templates](https://8b.com/templates/for-codex/) explains how the CLI picks up AGENTS.md. In a vibe coding session, start with the company, the four lines, the three hosts, the seven departures, prices and the office details, then the photos and alt text. The agent must keep the ids, the data-8b-section, data-8b-motion and data-8b-part attributes and the selectors AGENTS.md lists, and ask for dates, seats, terms and the licence line.
+With Claude Code, Cursor or Codex, this travel agency website template gives the agent index.html and AGENTS.md; the [Codex setup for these templates](https://8b.com/templates/for-codex/) explains how the CLI picks up AGENTS.md. In vibe coding, feed it the company, the four lines, the three hosts, the seven departures, prices and office details, then the photos and alt text. The agent leaves the ids, the selectors AGENTS.md lists and the data-8b-part, data-8b-motion and data-8b-section attributes alone, and asks you for dates, seats, terms and the licence line.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=travel-agency-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
 ## Sections and motion
 
-- **Navigation**: fixed bar: numbered badge and name, six links, Ask for a seat button and a menu button; a menu panel with seven links; hides on scroll down. The bar slides up out of sight after about 24 px of downward scrolling and returns on scroll up or keyboard focus; this keeps running with reduced motion.
+- **Navigation**: fixed bar: numbered badge and name, six links, Ask for a seat button and a menu button; a menu panel with seven links; hides on scroll down. The bar slides up out of sight once you have scrolled down about 24 px, and comes back when you scroll up or when keyboard focus lands in it; this keeps running with reduced motion.
 - **Slow trains. Three stops.**: two screens: a full-bleed landscape under a two-line title, intro and buttons, then a carriage screen with a window photo and three facts. On load (CSS keyframes) the landscape settles and the title lines rise, then the photo drifts sideways and the sleeper bars run in loops; as the carriage screen rises the landscape narrows by clip path into the window photo while the title lines slide apart.
 - **The Tuscan line**: a rail with a marker that travels past three stops, each stop opening from behind slats. On scroll a marker travels along the rail past three stops, across on wide screens and down the left edge on narrow ones, filling the rail behind it, and eight slats over each stop fall away as it arrives.
-- **Four lines for 2027**: four ticket cards with photo, stops, description, price and a Dates button. The four tickets start piled in the middle of the top row and deal out to their places as you scroll; on narrow screens each ticket drops from the one above.
+- **Four lines for 2027**: four ticket cards with photo, stops, description, price and a Dates button. The four tickets begin stacked at the centre of the top row and fan out to their places while you scroll; on narrow screens each ticket drops from the one above.
 - **Who waits at each stop**: three hosts with a photo of their hands at work, name, role and a quote. The heading glides in from the left, and each host photo frame opens upward from its bottom edge while the image settles from a zoom, once on arrival.
 - **A day on the line**: a sticky window that changes its view beside three timed entries, on a ground that turns from olive to brown to dark. The window stays sticky beside three entries; as you scroll, the amber rule under each entry draws across, the ground moves from olive to brown to near-black and the window wipes to the next photo.
 - **Departures 2027**: a table of seven 2027 departures with seats left and price, under a band of sleeper bars. The band of sleeper bars above the table slides sideways with scroll and the heading glides in from the left.
@@ -60,17 +60,17 @@ No agent? Click **[Use this template](https://github.com/new?template_name=trave
 ## Questions
 
 **Does the enquiry form send emails or take bookings?**  
-No. As shipped it checks the fields, shows a thank-you line and sends nothing. Connect Formspree or Netlify Forms, or your booking system, before publishing. The seats-left column in the departures table is plain text as well, so update it by hand.
+No. The form as delivered only validates the fields and displays a thank-you line; nothing leaves the page. Before publishing, send its data to your booking system or to Formspree or Netlify Forms. The seats-left column in the departures table is plain text too, so edit it by hand.
 
 **What has to stay when I change the text?**  
-Keep every id, the gate script, the data-8b-section, data-8b-motion, data-8b-items and data-8b-part attributes, and the class names AGENTS.md lists. The two --len values count the characters of the longer title line and of the wordmark. The CSS times exactly four tickets, three stops and six ticket holes; departure rows can be added, and the table must stay a real table.
+Leave alone every id, the gate script, the class names AGENTS.md lists and the data-8b-part, data-8b-motion, data-8b-section and data-8b-items attributes. The two --len values count the characters of the longer title line and the wordmark. The CSS times exactly four tickets, three stops and six ticket holes; departure rows may be added to a table that stays a real table.
 
-**What shows in Firefox, with reduced motion or without JavaScript?**  
-Without CSS scroll-driven animations (Firefox today) or with reduced motion on, the [scroll motion](https://8b.com/templates/animated/) and smooth wheel are off and each section shows its finished layout, with the day window on its first photo. Firefox still plays the opening load-in and its loops; the nav still hides on scroll. Without JavaScript the menu button opens nothing on narrow screens.
+**What do I see in Firefox, when motion is reduced, or when JavaScript is off?**  
+Lacking CSS scroll-driven animations (as in Firefox today), or if reduced motion is on, the [scroll motion](https://8b.com/templates/animated/) and smooth wheel stop, and the route, tickets and departures appear laid out, the day window on its first photo. Firefox keeps the opening load-in and loops, and the nav hides on scroll. With JavaScript off, the narrow-screen menu button opens nothing.
 
 ## Is it the right base?
 
-Choose it for dated departures at a price per person; it has no booking engine. A product with a model range and a test ride fits the [electric moped](https://8b.com/templates/arco/) template better. This build moves on CSS with no library and no script from a CDN: about 25 KB of code gzipped in one file, against 70 KB and three extra requests for the GSAP version. The weak spot is the opening, which clips a full-screen layer on every scroll update.
+Choose it for dated departures at a price per person; there is no booking engine in it. For a product with a model range and a test ride, the [electric moped](https://8b.com/templates/arco/) template suits better. Its motion is CSS, with no library and nothing fetched from a CDN, and the page weighs about 25 KB gzipped, all in one file. The GSAP variant costs 70 KB and three more requests. The opening is its weakest point: a full-screen layer gets clipped on every scroll update.
 
 ## Before you publish
 

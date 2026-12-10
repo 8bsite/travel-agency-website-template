@@ -146,6 +146,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-2); font-size: 1.0625rem; font-weight: 400; line-height: 1.55; letter-spacing: 0; text-transform: none; font-style: normal; }
@@ -191,7 +196,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 <style data-8b-part="section:nav">
 @layer sections {
 #nav { position: fixed; inset: 0 0 auto 0; z-index: 50; background: var(--color-1); color: var(--color-2); transition: transform 0.45s cubic-bezier(0.6, 0, 0.2, 1); }
-#nav.is-hidden { transform: translateY(-105%); }
+:root #nav:where(#nav[data-8b-hidden]) { transform: translateY(-105%); }
 #nav .nav__bar { display: flex; align-items: center; gap: 1.5rem; height: 4.25rem; padding: 0 var(--space-1); }
 #nav .nav__brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; font-family: var(--font-1); font-stretch: 140%; font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; text-transform: uppercase; }
 #nav .nav__badge { display: inline-grid; place-items: center; width: 2.3rem; height: 1.6rem; border: 2px solid currentColor; border-radius: var(--radius-2); font-size: 0.85rem; }
@@ -208,6 +213,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   #nav .nav__menu { display: inline-flex; }
 }
 }
+@layer sections {
+#nav #nav-panel[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #nav :where(#nav-panel[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -246,15 +255,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   #opening .op__window { aspect-ratio: 4 / 3.2; }
   #opening .op__facts div { grid-template-columns: 100%; gap: 0.2rem; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  #opening .op__intro { animation: op-settle 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-  #opening .op__rise { animation: op-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-  #opening .op__line + .op__line .op__rise { animation-delay: 0.08s; }
-  #opening .op__side { animation: op-rise 0.9s 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-  #opening .op__drift { animation: op-drift 16s ease-in-out infinite alternate; }
-  #opening .op__band .m-bars__track { animation: op-rails 1.4s linear infinite; }
-  #opening.is-view-off .op__drift, #opening.is-band-off .op__band .m-bars__track { animation-play-state: paused; }
-}
 @keyframes op-settle { from { transform: scale(1.06); } }
 @keyframes op-rise { from { transform: translateY(0.35em); } }
 @keyframes op-drift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
@@ -278,6 +278,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #route .rt__photo img { width: 100%; height: 100%; object-fit: cover; }
 #route .rt__when { color: var(--color-2); }
 #route .rt__stop h3 { font-size: clamp(1.6rem, 2.8vw, 2.4rem); }
+#route .rt__lock { display: none; }
 @media (max-width: 860px) {
   #route .rt__head { grid-template-columns: 100%; }
   #route .rt__line { position: absolute; left: 0; top: 0; bottom: 0; width: 2.4rem; height: auto; margin: 0; }
@@ -479,17 +480,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 760px) { #footer .ft__cols { grid-template-columns: 100%; } }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power3-out: linear(0, 0.0963, 0.1855, 0.2679, 0.3439, 0.4138, 0.478, 0.5367, 0.5904, 0.6392, 0.6836, 0.7237, 0.7599, 0.7924, 0.8215, 0.8474, 0.8704, 0.8907, 0.9085, 0.924, 0.9375, 0.9491, 0.959, 0.9674, 0.9744, 0.9802, 0.985, 0.9888, 0.9919, 0.9943, 0.9961, 0.9974, 0.9984, 0.9991, 0.9995, 0.9998, 0.9999, 1, 1, 1, 1); }
-[data-8b-live] [data-8b-motion~="glide"] { animation-duration: 1s; animation-delay: 0s; animation-fill-mode: both; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="glide"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="window"] { animation-name: motion-window-clippath; animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); animation-fill-mode: both; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="window"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="window"] img { animation-name: motion-window-img-scale; animation-duration: 1.5s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="window"].is-in img { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="rails"] { view-timeline: --motion-rails block; view-timeline-inset: 0; }
-[data-8b-live] [data-8b-motion~="rails"] .m-bars__run { animation-name: motion-rails-m-bars-run-translate; animation-timeline: --motion-rails; animation-range: cover 0% cover calc(50% - 5vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); --ease-power3-inout: linear(0, 0.002 12.5%, 0.0058 16.4%, 0.0123 19.8%, 0.0228 23.1%, 0.0371 26.1%, 0.0558 28.9%, 0.0788 31.5%, 0.0949 33%, 0.112 34.4%, 0.1314 35.8%, 0.1516 37.1%, 0.1739 38.4%, 0.1987 39.7%, 0.2239 40.9%, 0.2513 42.1%, 0.2812 43.3%, 0.3109 44.4%, 0.3429 45.5%, 0.3773 46.6%, 0.4426 48.5%, 0.5426 51.1%, 0.5927 52.5%, 0.648 54.2%, 0.7002 56%, 0.729 57.1%, 0.7558 58.2%, 0.8033 60.4%, 0.8451 62.7%, 0.8827 65.2%, 0.9004 66.6%, 0.9172 68.1%, 0.9317 69.6%, 0.945 71.2%, 0.9662 74.5%, 0.9816 78.1%, 0.9912 81.8%, 0.9971 86.2%, 0.9995 91.3%, 1); }
+[data-8b-motion~="glide"] { animation-duration: 1s; animation-delay: 0s; animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="glide"].is-in { animation-play-state: running; }
+[data-8b-motion~="window"] { animation-name: motion-window-clippath; animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: var(--ease-power3-inout); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="window"].is-in { animation-play-state: running; }
+[data-8b-motion~="window"] img { animation-name: motion-window-img-scale; animation-duration: 1.5s; animation-delay: 0s; animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="window"].is-in img { animation-play-state: running; }
+[data-8b-motion~="rails"] { view-timeline: --motion-rails block; view-timeline-inset: 0; }
+[data-8b-motion~="rails"] .m-bars__run { animation-name: motion-rails-m-bars-run-translate; animation-timeline: --motion-rails; animation-range: cover 0% cover calc(50% - 5vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
 @keyframes motion-glide-translate-d { 0% { translate: -220px 0px; } 100% { translate: 0px 0px; } }
 @keyframes motion-glide-translate-m { 0% { translate: -19.78% 0px; } 100% { translate: 0px 0px; } }
 @keyframes motion-glide-skew { 0% { transform: skew(10deg, 0deg); } 100% { transform: skew(0deg, 0deg); } }
@@ -498,174 +500,216 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes motion-window-img-scale { 0% { scale: 1.18; } 100% { scale: 1; } }
 @keyframes motion-rails-m-bars-run-translate { 0% { translate: 9% 0px; } 100% { translate: 0px 0px; } }
 @media (min-width: 861px) {
-  [data-8b-live] [data-8b-motion~="glide"] { animation-name: motion-glide-translate-d, motion-glide-skew, motion-glide-opacity; animation-timing-function: var(--ease-power3-out), cubic-bezier(0.25, 1, 0.5, 1), cubic-bezier(0.25, 1, 0.5, 1); }
+  [data-8b-motion~="glide"] { animation-name: motion-glide-translate-d, motion-glide-skew, motion-glide-opacity; }
 }
 @media (max-width: 860px) {
-  [data-8b-live] [data-8b-motion~="glide"] { animation-name: motion-glide-translate-m, motion-glide-skew, motion-glide-opacity; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
+  [data-8b-motion~="glide"] { animation-name: motion-glide-translate-m, motion-glide-skew, motion-glide-opacity; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:opening">
-@layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  [data-8b-live] #opening .op__view { z-index: 3; will-change: clip-path; }
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --opening-e { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --opening-q { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --opening-ph { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+  #opening .op__intro { animation: op-settle 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  #opening .op__rise { animation: op-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  #opening .op__line + .op__line .op__rise { animation-delay: 0.08s; }
+  #opening .op__side { animation: op-rise 0.9s 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  #opening .op__drift { animation: op-drift 16s ease-in-out infinite alternate; }
+  #opening .op__band .m-bars__track { animation: op-rails 1.4s linear infinite; }
 }
+@layer scenes {
+  #opening .op__view { z-index: 3; will-change: clip-path; }
 }
 @layer scenes {
-[data-8b-live] #opening { timeline-scope: --opening-t1; }
-[data-8b-live] #opening .op__two { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #opening .op__photo, [data-8b-live] #opening-title > span:nth-of-type(-n+2), [data-8b-live] #opening .m-bars__run, [data-8b-live] #opening .op__shade { animation-timeline: --opening-t1; animation-fill-mode: both; }
-[data-8b-live] #opening .op__photo { animation-name: opening-img-op-photo-translate; animation-range: cover 0% cover 100vh; animation-timing-function: linear; transform: none; }
-[data-8b-live] #opening-title > span:nth-of-type(-n+2) { animation-range: cover 0% cover 70vh; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); transform: none; }
-[data-8b-live] #opening .m-bars__run { animation-name: opening-span-m-bars-run-translate; animation-range: cover 0% cover 60vh; animation-timing-function: linear; transform: none; }
-[data-8b-live] #opening .op__shade { animation-name: opening-div-op-shade-opacity; animation-range: cover 20vh cover 100vh; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
-@keyframes opening-img-op-photo-translate { 0% { translate: 0px 0px; } 100% { translate: -9% var(--opening-lift, 0px); } }
+#opening { timeline-scope: --opening-t1; }
+#opening .op__two { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
+#opening .op__photo, #opening-title > span:nth-of-type(-n+2), #opening .m-bars__run, #opening .op__shade { animation-timeline: --opening-t1; animation-fill-mode: both; }
+#opening { --opening-still-x: calc(var(--opening-window-x) + 0.5rem); --opening-still-y: calc(var(--opening-window-y) + 0.5rem); --opening-still-w: calc(var(--opening-window-w) - 1rem); --opening-still-h: calc(var(--opening-window-h) - 1rem); }
+#opening .op__photo { animation-name: opening-photo-progress; animation-range: cover 0% cover 100vh; animation-timing-function: linear; transform: none; --opening-hills: 0.4208; translate: calc(-9% * var(--opening-ph)) calc(var(--opening-ph) * clamp(-30vh, var(--opening-still-y) - var(--opening-two-y) + var(--opening-still-h) / 2 - 100svh * var(--opening-hills), 30vh)); }
+#opening .op__view { animation-name: opening-view-ease, opening-view-travel; animation-timeline: --opening-t1, --opening-t1; animation-range: cover 0% cover 100vh, cover 0% cover 100%; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1), linear; animation-fill-mode: both;
+  --opening-two-top: calc(100vh - var(--opening-q) * (100vh + var(--opening-two-h)));
+  --opening-view-top: min(0px, var(--opening-two-top) + var(--opening-two-h) - 100svh);
+  --opening-still-top: calc(var(--opening-two-top) + var(--opening-still-y) - var(--opening-two-y) - var(--opening-view-top));
+  clip-path: inset(max(0px, var(--opening-still-top) * var(--opening-e)) max(0px, (100% - var(--opening-still-x) - var(--opening-still-w)) * var(--opening-e)) max(0px, (100svh - var(--opening-still-top) - var(--opening-still-h)) * var(--opening-e)) max(0px, var(--opening-still-x) * var(--opening-e)) round calc((var(--radius-1) - 0.5rem) * var(--opening-e))); }
+#opening-title > span:nth-of-type(-n+2) { animation-range: cover 0% cover 70vh; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); transform: none; }
+#opening .m-bars__run { animation-name: opening-span-m-bars-run-translate; animation-range: cover 0% cover 60vh; animation-timing-function: linear; transform: none; }
+#opening .op__shade { animation-name: opening-div-op-shade-opacity; animation-range: cover 20vh cover 100vh; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
+@keyframes opening-photo-progress { 0% { --opening-ph: 0; } 100% { --opening-ph: 1; } }
+@keyframes opening-view-ease { 0% { --opening-e: 0; } 100% { --opening-e: 1; } }
+@keyframes opening-view-travel { 0% { --opening-q: 0; } 100% { --opening-q: 1; } }
 @keyframes opening-span-op-line-translate { 0% { translate: 0px 0px; } 100% { translate: -28vw 0px; } }
 @keyframes opening-span-op-line-translate-2 { 0% { translate: 0px 0px; } 100% { translate: 28vw 0px; } }
 @keyframes opening-span-m-bars-run-translate { 0% { translate: 0px 0px; } 100% { translate: -10% 0px; } }
 @keyframes opening-div-op-shade-opacity { 0% { opacity: 1; } 100% { opacity: 0; } }
-[data-8b-live] #opening-title > span:nth-of-type(1) { animation-name: opening-span-op-line-translate; }
-[data-8b-live] #opening-title > span:nth-of-type(2) { animation-name: opening-span-op-line-translate-2; }
+#opening-title > span:nth-of-type(1) { animation-name: opening-span-op-line-translate; }
+#opening-title > span:nth-of-type(2) { animation-name: opening-span-op-line-translate-2; }
+@media (max-width: 860px) {
+  #opening .op__photo { --opening-hills: 0.2408; }
+}
+}
 }
 </style>
-<style data-8b-part="scene:route">
+<style data-8b-part="scene:route" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --route-m0 { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --route-m1 { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --route-m2 { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --route-m3 { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  [data-8b-live] #route .rt__lock { position: absolute; inset: -0.4rem -0.6rem; z-index: 2; display: flex; overflow: hidden; pointer-events: none; border-radius: var(--radius-1); background: var(--color-1); }
-  [data-8b-live] #route .rt__lock span { flex: 1 0 auto; width: 15%; margin: 0 -1px; transform-origin: 50% 100%; background: var(--color-4); }
-  [data-8b-live] #route .rt__lock span:nth-child(3n + 1) { background: var(--color-2); }
-  [data-8b-live] #route .rt__lock span:nth-child(3n + 2) { background: var(--color-3); }
-}
-}
-@layer scenes {
-[data-8b-live] #route { timeline-scope: --route-t1; }
-[data-8b-live] #route .rt__track { view-timeline: --route-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #route .rt__marker, [data-8b-live] #route .rt__done { animation-timeline: --route-t1; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(-n+8) { animation-timeline: --route-t1; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); animation-fill-mode: both; transform: none; }
-[data-8b-live] #route .rt__stops > .rt__stop .rt__lock { animation-name: route-li-rt-stop-div-rt-lock-opacity, route-li-rt-stop-div-rt-lock-visibility; animation-timeline: --route-t1; animation-timing-function: linear; animation-fill-mode: both; }
-@keyframes route-span-rt-marker-translate-d { 0% { translate: var(--route-from) 0px; animation-timing-function: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); } 15.2439% { translate: var(--route-at-0) 0px; } 29.2683% { translate: var(--route-at-0) 0px; animation-timing-function: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); } 44.5122% { translate: var(--route-at-1) 0px; } 58.5366% { translate: var(--route-at-1) 0px; animation-timing-function: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); } 73.7805% { translate: var(--route-at-2) 0px; } 90.8537% { translate: var(--route-at-2) 0px; animation-timing-function: linear(0, 0.0494, 0.0975, 0.1444, 0.19, 0.2344, 0.2775, 0.3194, 0.36, 0.3994, 0.4375, 0.4744, 0.51, 0.5444, 0.5775, 0.6094, 0.64, 0.6694, 0.6975, 0.7244, 0.75, 0.7744, 0.7975, 0.8194, 0.84, 0.8594, 0.8775, 0.8944, 0.91, 0.9244, 0.9375, 0.9494, 0.96, 0.9694, 0.9775, 0.9844, 0.99, 0.9944, 0.9975, 0.9994, 1); } 100% { translate: 0px 0px; } }
-@keyframes route-span-rt-marker-translate-m { 0% { translate: 0px var(--route-from); animation-timing-function: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); } 15.2439% { translate: 0px var(--route-at-0); } 29.2683% { translate: 0px var(--route-at-0); animation-timing-function: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); } 44.5122% { translate: 0px var(--route-at-1); } 58.5366% { translate: 0px var(--route-at-1); animation-timing-function: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); } 73.7805% { translate: 0px var(--route-at-2); } 90.8537% { translate: 0px var(--route-at-2); animation-timing-function: linear(0, 0.0494, 0.0975, 0.1444, 0.19, 0.2344, 0.2775, 0.3194, 0.36, 0.3994, 0.4375, 0.4744, 0.51, 0.5444, 0.5775, 0.6094, 0.64, 0.6694, 0.6975, 0.7244, 0.75, 0.7744, 0.7975, 0.8194, 0.84, 0.8594, 0.8775, 0.8944, 0.91, 0.9244, 0.9375, 0.9494, 0.96, 0.9694, 0.9775, 0.9844, 0.99, 0.9944, 0.9975, 0.9994, 1); } 100% { translate: 0px 0px; } }
-@keyframes route-span-rt-done-scale-d { 0% { scale: 0 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); } 15.2439% { scale: var(--route-done-0) 1; } 29.2683% { scale: var(--route-done-0) 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); } 44.5122% { scale: var(--route-done-1) 1; } 58.5366% { scale: var(--route-done-1) 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); } 73.7805% { scale: var(--route-done-2) 1; } 90.8537% { scale: var(--route-done-2) 1; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 100% { scale: 1; } }
-@keyframes route-span-rt-done-scale-m { 0% { scale: 1 0; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); } 15.2439% { scale: 1 var(--route-done-0); } 29.2683% { scale: 1 var(--route-done-0); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); } 44.5122% { scale: 1 var(--route-done-1); } 58.5366% { scale: 1 var(--route-done-1); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); } 73.7805% { scale: 1 var(--route-done-2); } 90.8537% { scale: 1 var(--route-done-2); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 100% { scale: 1; } }
-@keyframes route-li-rt-stop-span-rotate-d { 0% { rotate: 0deg; } 100% { rotate: 74deg; } }
-@keyframes route-li-rt-stop-span-rotate-m { 0% { rotate: 0deg; } 100% { rotate: 62deg; } }
-@keyframes route-li-rt-stop-span-translate { 0% { translate: 0px 0px; } 100% { translate: 0px 115%; } }
-@keyframes route-li-rt-stop-span-rotate-2-d { 0% { rotate: 0deg; } 100% { rotate: 62deg; } }
-@keyframes route-li-rt-stop-span-rotate-2-m { 0% { rotate: 0deg; } 100% { rotate: 74deg; } }
-@keyframes route-li-rt-stop-div-rt-lock-opacity { 0% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes route-li-rt-stop-div-rt-lock-visibility { 0% { visibility: visible; } 100% { visibility: hidden; } }
+#route .rt__lock { display: flex; position: absolute; inset: -0.4rem -0.6rem; z-index: 2; overflow: hidden; pointer-events: none; border-radius: var(--radius-1); background: var(--color-1); }
+#route .rt__lock > span { flex: 1 0 auto; width: 15%; margin: 0 -1px; transform-origin: 50% 100%; background: var(--color-4); }
+#route .rt__lock > span:nth-child(3n + 1) { background: var(--color-2); }
+#route .rt__lock > span:nth-child(3n + 2) { background: var(--color-3); }
+#route .rt__track { view-timeline: --route-t block; view-timeline-inset: 0; animation-name: route-leg-0, route-leg-1, route-leg-2, route-leg-3; animation-timeline: --route-t, --route-t, --route-t, --route-t; animation-fill-mode: both; animation-timing-function: linear, linear, linear, cubic-bezier(0.3333, 0.6667, 0.6667, 1);
+  animation-range: cover calc(var(--route-from) + var(--route-span) * 0) cover calc(var(--route-from) + var(--route-span) * 0.141643), cover calc(var(--route-from) + var(--route-span) * 0.271955) cover calc(var(--route-from) + var(--route-span) * 0.413598), cover calc(var(--route-from) + var(--route-span) * 0.543909) cover calc(var(--route-from) + var(--route-span) * 0.685552), cover calc(var(--route-from) + var(--route-span) * 0.844193) cover calc(var(--route-from) + var(--route-span) * 0.929178);
+  --route-from: 20vh; --route-span: calc(100% - 112vh);
+  --route-travel: calc(var(--route-len) - var(--route-size));
+  --route-pos: calc(var(--route-m0) * var(--route-a0) + var(--route-m1) * (var(--route-a1) - var(--route-a0)) + var(--route-m2) * (var(--route-a2) - var(--route-a1)) + var(--route-m3) * (var(--route-travel) - var(--route-a2)));
+  --route-done: calc((var(--route-pos) + var(--route-m0) * var(--route-size)) / var(--route-len)); }
+#route .rt__stops > .rt__stop { --route-s: var(--i); --route-n: var(--n); }
+#route .rt__marker { transform: none; }
+#route .rt__done { transform: none; }
+#route .rt__lock > span { animation-name: route-slat; animation-timeline: --route-t; animation-fill-mode: both; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); --route-rot: calc(74deg - 12deg * mod(var(--i), 2)); --route-at: calc((1 + 1.92 * var(--route-s) + var(--route-delay)) / (1.3 + 1.92 * var(--route-n))); --route-to: calc((1.7 + 1.92 * var(--route-s) + var(--route-delay)) / (1.3 + 1.92 * var(--route-n))); animation-range: cover calc(var(--route-from) + var(--route-span) * var(--route-at)) cover calc(var(--route-from) + var(--route-span) * var(--route-to)); }
+#route .rt__lock { animation-name: route-lock-off; animation-timeline: --route-t; animation-fill-mode: forwards; animation-timing-function: linear; animation-range: cover calc(var(--route-from) + var(--route-span) * (2.12 + 1.92 * var(--route-s)) / (1.3 + 1.92 * var(--route-n))) cover 100%; }
+@keyframes route-leg-0 { 0% { --route-m0: 0; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 50% { --route-m0: 0.5; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 100% { --route-m0: 1; } }
+@keyframes route-leg-1 { 0% { --route-m1: 0; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 50% { --route-m1: 0.5; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 100% { --route-m1: 1; } }
+@keyframes route-leg-2 { 0% { --route-m2: 0; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 50% { --route-m2: 0.5; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 100% { --route-m2: 1; } }
+@keyframes route-leg-3 { 0% { --route-m3: 0; } 100% { --route-m3: 1; } }
+@keyframes route-slat { 0% { rotate: 0deg; translate: 0 0; } 100% { rotate: var(--route-rot); translate: 0 115%; } }
+@keyframes route-lock-off { 0%, 100% { opacity: 0; visibility: hidden; } }
 @media (min-width: 861px) {
-  [data-8b-live] #route .rt__marker { animation-name: route-span-rt-marker-translate-d; animation-range: cover 20vh cover calc(92.9178% - 84.068vh); }
-  [data-8b-live] #route .rt__done { animation-name: route-span-rt-done-scale-d; animation-range: cover 20vh cover calc(92.9178% - 84.068vh); }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(1) { animation-name: route-li-rt-stop-span-rotate-d, route-li-rt-stop-span-translate; animation-range: cover calc(14.1643% + 27.1955% * var(--i) + 4.136vh - 30.4589vh * var(--i)) cover calc(24.0793% + 27.1955% * var(--i) - 6.9688vh - 30.459vh * var(--i)); }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(2) { animation-name: route-li-rt-stop-span-rotate-2-d, route-li-rt-stop-span-translate; animation-range: cover calc(15.0142% + 27.1954% * var(--i) + 3.1841vh - 30.4589vh * var(--i)) cover calc(24.9292% + 27.1954% * var(--i) - 7.9207vh - 30.4589vh * var(--i)); }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(3) { animation-name: route-li-rt-stop-span-rotate-d, route-li-rt-stop-span-translate; animation-range: cover calc(15.864% + 27.1955% * var(--i) + 2.2323vh - 30.4589vh * var(--i)) cover calc(25.779% + 27.1955% * var(--i) - 8.8725vh - 30.4589vh * var(--i)); }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(4) { animation-name: route-li-rt-stop-span-rotate-2-d, route-li-rt-stop-span-translate; animation-range: cover calc(16.7139% + 27.1954% * var(--i) + 1.2805vh - 30.459vh * var(--i)) cover calc(26.6289% + 27.1955% * var(--i) - 9.8244vh - 30.4589vh * var(--i)); }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(5) { animation-name: route-li-rt-stop-span-rotate-d, route-li-rt-stop-span-translate; animation-range: cover calc(17.5637% + 27.1955% * var(--i) + 0.3286vh - 30.4589vh * var(--i)) cover calc(27.4788% + 27.1954% * var(--i) - 10.7762vh - 30.4589vh * var(--i)); }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(6) { animation-name: route-li-rt-stop-span-rotate-2-d, route-li-rt-stop-span-translate; animation-range: cover calc(18.4136% + 27.1955% * var(--i) - 0.6232vh - 30.459vh * var(--i)) cover calc(28.3286% + 27.1955% * var(--i) - 11.728vh - 30.459vh * var(--i)); }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(7) { animation-name: route-li-rt-stop-span-rotate-d, route-li-rt-stop-span-translate; animation-range: cover calc(19.2635% + 27.1954% * var(--i) - 1.5751vh - 30.4589vh * var(--i)) cover calc(29.1785% + 27.1954% * var(--i) - 12.6799vh - 30.4589vh * var(--i)); }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(8) { animation-name: route-li-rt-stop-span-rotate-2-d, route-li-rt-stop-span-translate; animation-range: cover calc(20.1133% + 27.1955% * var(--i) - 2.5269vh - 30.4589vh * var(--i)) cover calc(30.0283% + 27.1955% * var(--i) - 13.6317vh - 30.459vh * var(--i)); }
-  [data-8b-live] #route .rt__stops > .rt__stop .rt__lock { animation-range: cover calc(30.0283% + 27.1955% * var(--i) - 13.6317vh - 30.459vh * var(--i) - 1px) cover calc(30.0283% + 27.1955% * var(--i) - 13.6317vh - 30.459vh * var(--i)); }
+  #route .rt__track { --route-len: var(--route-track-w-n); --route-size: var(--route-marker-w-n);
+    --route-a0: clamp(0, var(--route-s0-x-n) - var(--route-track-x-n) + var(--route-s0-w-n) / 2 - var(--route-size) / 2, var(--route-travel));
+    --route-a1: clamp(0, var(--route-s1-x-n) - var(--route-track-x-n) + var(--route-s1-w-n) / 2 - var(--route-size) / 2, var(--route-travel));
+    --route-a2: clamp(0, var(--route-s2-x-n) - var(--route-track-x-n) + var(--route-s2-w-n) / 2 - var(--route-size) / 2, var(--route-travel)); }
+  #route .rt__marker { translate: calc((var(--route-pos) - var(--route-travel)) * 1px) 0px; }
+  #route .rt__done { scale: var(--route-done) 1; }
+  #route .rt__lock > span { --route-delay: calc(0.06 * var(--i)); }
 }
 @media (max-width: 860px) {
-  [data-8b-live] #route .rt__marker { animation-name: route-span-rt-marker-translate-m; animation-range: cover 28vh cover calc(92.9178% - 81.6431vh); }
-  [data-8b-live] #route .rt__done { animation-name: route-span-rt-done-scale-m; animation-range: cover 28vh cover calc(92.9178% - 81.6431vh); }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(1) { animation-name: route-li-rt-stop-span-rotate-2-m, route-li-rt-stop-span-translate; animation-range: cover calc(20.1133% + 27.1955% * var(--i) + 4.2663vh - 32.0907vh * var(--i)) cover calc(30.0283% + 27.1955% * var(--i) - 7.4334vh - 32.0907vh * var(--i)); }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(2) { animation-name: route-li-rt-stop-span-rotate-m, route-li-rt-stop-span-translate; animation-range: cover calc(18.1303% + 27.1955% * var(--i) + 6.6062vh - 32.0906vh * var(--i)) cover calc(28.0453% + 27.1955% * var(--i) - 5.0935vh - 32.0906vh * var(--i)); }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(3) { animation-name: route-li-rt-stop-span-rotate-2-m, route-li-rt-stop-span-translate; animation-range: cover calc(16.1473% + 27.1955% * var(--i) + 8.9462vh - 32.0907vh * var(--i)) cover calc(26.0623% + 27.1955% * var(--i) - 2.7535vh - 32.0907vh * var(--i)); }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:is(:nth-child(4), :nth-child(5)) { animation-range: cover calc(14.1643% + 27.1955% * var(--i) + 11.2861vh - 32.0906vh * var(--i)) cover calc(24.0793% + 27.1955% * var(--i) - 0.4136vh - 32.0906vh * var(--i)); }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(4) { animation-name: route-li-rt-stop-span-rotate-m, route-li-rt-stop-span-translate; }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(5) { animation-name: route-li-rt-stop-span-rotate-2-m, route-li-rt-stop-span-translate; }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(6) { animation-name: route-li-rt-stop-span-rotate-m, route-li-rt-stop-span-translate; animation-range: cover calc(16.1473% + 27.1955% * var(--i) + 8.9462vh - 32.0907vh * var(--i)) cover calc(26.0623% + 27.1955% * var(--i) - 2.7535vh - 32.0907vh * var(--i)); }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(7) { animation-name: route-li-rt-stop-span-rotate-2-m, route-li-rt-stop-span-translate; animation-range: cover calc(18.1303% + 27.1955% * var(--i) + 6.6062vh - 32.0906vh * var(--i)) cover calc(28.0453% + 27.1955% * var(--i) - 5.0935vh - 32.0906vh * var(--i)); }
-  [data-8b-live] #route .rt__stops > .rt__stop > div:nth-child(5) > span:nth-child(8) { animation-name: route-li-rt-stop-span-rotate-m, route-li-rt-stop-span-translate; animation-range: cover calc(20.1133% + 27.1955% * var(--i) + 4.2663vh - 32.0907vh * var(--i)) cover calc(30.0283% + 27.1955% * var(--i) - 7.4334vh - 32.0907vh * var(--i)); }
-  [data-8b-live] #route .rt__stops > .rt__stop .rt__lock { animation-range: cover calc(30.0283% + 27.1955% * var(--i) - 7.4334vh - 32.0907vh * var(--i) - 1px) cover calc(30.0283% + 27.1955% * var(--i) - 7.4334vh - 32.0907vh * var(--i)); }
+  #route .rt__track { --route-from: 28vh; --route-span: calc(100% - 118vh); --route-len: var(--route-track-h-n); --route-size: var(--route-marker-h-n);
+    --route-a0: clamp(0, var(--route-s0-y-n) - var(--route-track-y-n) + 6, var(--route-travel));
+    --route-a1: clamp(0, var(--route-s1-y-n) - var(--route-track-y-n) + 6, var(--route-travel));
+    --route-a2: clamp(0, var(--route-s2-y-n) - var(--route-track-y-n) + 6, var(--route-travel)); }
+  #route .rt__marker { translate: 0px calc((var(--route-pos) - var(--route-travel)) * 1px); }
+  #route .rt__done { scale: 1 var(--route-done); }
+  #route .rt__lock > span { --route-c: calc((var(--n) - 1) / 2); --route-delay: calc(0.06 * (var(--n) - 1) * (max(var(--i) - var(--route-c), var(--route-c) - var(--i)) - 0.5) / (var(--route-c) - 0.5)); }
+}
 }
 }
 </style>
-<style data-8b-part="scene:journeys">
+<style data-8b-part="scene:journeys" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --journeys-k { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #journeys .jr__table > .jr__ticket { z-index: calc(4 + var(--i) * -1); }
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #journeys .jr__table > .jr__ticket { animation-name: journeys-article-m-surface-translate, journeys-article-m-surface-rotate; animation-timing-function: var(--ease-power2-inout), cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; transform: none; }
-@keyframes journeys-article-m-surface-translate { 0% { translate: var(--journeys-from-x, 0px) var(--journeys-from-y, 0px); } 100% { translate: 0px 0px; } }
+#journeys .jr__table > .jr__ticket { z-index: calc(4 + var(--i) * -1); }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#journeys .jr__table > .jr__ticket { animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; translate: calc(var(--journeys-k) * var(--journeys-dx, 0px)) calc(var(--journeys-k) * var(--journeys-dy, 0px)); }
+@keyframes journeys-deal { 0% { --journeys-k: 1; } 100% { --journeys-k: 0; } }
 @keyframes journeys-article-m-surface-rotate { 0% { rotate: var(--journeys-article-m-surface-rotate-from, -13.2deg); } 100% { rotate: var(--journeys-article-m-surface-rotate-to, -1.2deg); } }
-@media (min-width: 861px) {
-  [data-8b-live] #journeys .jr__table { view-timeline: --journeys-t1 block; view-timeline-inset: 0; }
-  [data-8b-live] #journeys .jr__table > .jr__ticket { animation-timeline: --journeys-t1; animation-range: cover calc(18vh - 21.0638vh * var(--i) + 19.1489% * var(--i)) cover calc(42.5532% + 19.1489% * var(--i) - 28.8085vh - 21.0638vh * var(--i)); }
+@media (min-width: 1101px) {
+  #journeys .jr__table { view-timeline: --journeys-t1 block; view-timeline-inset: 0; }
+  #journeys .jr__table > .jr__ticket { animation-name: journeys-deal, journeys-article-m-surface-rotate; --journeys-dx: calc(var(--journeys-table-x) + var(--journeys-table-cw) / 2 - var(--journeys-card-x) - var(--journeys-card-w) / 2); --journeys-dy: calc(var(--journeys-c0-y) + var(--journeys-c0-h) / 2 - var(--journeys-card-y) - var(--journeys-card-h) / 2); animation-timeline: --journeys-t1; animation-range: cover calc(18vh - 21.0638vh * var(--i) + 19.1489% * var(--i)) cover calc(42.5532% + 19.1489% * var(--i) - 28.8085vh - 21.0638vh * var(--i)); }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  #journeys .jr__table { view-timeline: --journeys-t1 block; view-timeline-inset: 0; }
+  #journeys .jr__table > .jr__ticket { animation-name: journeys-deal, journeys-article-m-surface-rotate; --journeys-dx: calc(var(--journeys-table-x) + var(--journeys-table-cw) / 2 - var(--journeys-card-x) - var(--journeys-card-w) / 2); --journeys-dy: calc(var(--journeys-c0-y) + var(--journeys-c0-h) / 2 - var(--journeys-card-y) - var(--journeys-card-h) / 2); animation-timeline: --journeys-t1; animation-range: cover calc(18vh - 21.0638vh * var(--i) + 19.1489% * var(--i)) cover calc(42.5532% + 19.1489% * var(--i) - 28.8085vh - 21.0638vh * var(--i)); }
 }
 @media (max-width: 860px) {
-  [data-8b-live] #journeys .jr__table > .jr__ticket { view-timeline: --journeys-item block; view-timeline-inset: 0; animation-timeline: --journeys-item; animation-range: cover 0% cover 38vh; }
+  #journeys .jr__table > .jr__ticket { view-timeline: --journeys-item block; view-timeline-inset: 0; animation-timeline: --journeys-item; animation-range: cover 0% cover 38vh; }
+  #journeys .jr__table > .jr__ticket { animation-name: journeys-deal, journeys-article-m-surface-rotate; --journeys-dy: calc(var(--journeys-prev-y) - var(--journeys-card-y)); }
+  #journeys .jr__table > article:nth-of-type(1) { --journeys-prev-y: var(--journeys-c0-y); }
+  #journeys .jr__table > article:nth-of-type(2) { --journeys-prev-y: var(--journeys-c0-y); }
+  #journeys .jr__table > article:nth-of-type(3) { --journeys-prev-y: var(--journeys-c1-y); }
+  #journeys .jr__table > article:nth-of-type(4) { --journeys-prev-y: var(--journeys-c2-y); }
+}
 }
 }
 </style>
-<style data-8b-part="scene:day">
+<style data-8b-part="scene:day" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  [data-8b-live] #day .dy__view:nth-child(1) { z-index: 1; }
-  [data-8b-live] #day .dy__view:nth-child(3) { z-index: 3; }
-}
+  #day .dy__view:nth-child(1) { z-index: 1; }
+  #day .dy__view:nth-child(3) { z-index: 3; }
 }
 @layer scenes {
-[data-8b-live] #day, [data-8b-live] #day .dy__steps > .dy__step > .dy__rule, [data-8b-live] #day .m-window > img:is(:nth-of-type(2), :nth-of-type(3)) { animation-timeline: --day-t1; animation-fill-mode: both; }
-[data-8b-live] #day { timeline-scope: --day-t1; animation-name: day-day-backgroundcolor; animation-range: cover 38vh cover calc(75% - 43vh); animation-timing-function: linear; }
-[data-8b-live] #day .dy__steps { view-timeline: --day-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #day .dy__steps > .dy__step > .dy__rule { animation-name: day-span-dy-rule-scale; animation-range: cover calc(1.7858% + 35.7142% * var(--i) + 36.0714vh - 38.5714vh * var(--i)) cover calc(21.4286% + 35.7142% * var(--i) + 14.8571vh - 38.5713vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); transform: none; }
-[data-8b-live] #day .m-window > img:is(:nth-of-type(2), :nth-of-type(3)) { animation-name: day-img-dy-view-clippath; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-[data-8b-live] #day .m-window > img:nth-of-type(2) { animation-range: cover calc(26.7857% + 9.0714vh) cover calc(40.3572% - 5.5858vh); }
-[data-8b-live] #day .m-window > img:nth-of-type(3) { animation-range: cover calc(62.5% - 29.5vh) cover calc(76.0714% - 44.1571vh); }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#day, #day .dy__steps > .dy__step > .dy__rule, #day .m-window > img:is(:nth-of-type(2), :nth-of-type(3)) { animation-timeline: --day-t1; animation-fill-mode: both; }
+#day { timeline-scope: --day-t1; animation-name: day-day-backgroundcolor; animation-range: cover 38vh cover calc(75% - 43vh); animation-timing-function: linear; }
+#day .dy__steps { view-timeline: --day-t1 block; view-timeline-inset: 0; }
+#day .dy__steps > .dy__step > .dy__rule { animation-name: day-span-dy-rule-scale; animation-range: cover calc(1.7858% + 35.7142% * var(--i) + 36.0714vh - 38.5714vh * var(--i)) cover calc(21.4286% + 35.7142% * var(--i) + 14.8571vh - 38.5713vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); transform: none; }
+#day .m-window > img:is(:nth-of-type(2), :nth-of-type(3)) { animation-name: day-img-dy-view-clippath; animation-timing-function: var(--ease-power2-inout); }
+#day .m-window > img:nth-of-type(2) { animation-range: cover calc(26.7857% + 9.0714vh) cover calc(40.3572% - 5.5858vh); }
+#day .m-window > img:nth-of-type(3) { animation-range: cover calc(62.5% - 29.5vh) cover calc(76.0714% - 44.1571vh); }
 @keyframes day-day-backgroundcolor { 0% { background-color: var(--color-1); animation-timing-function: linear(0, 0.0494, 0.0975, 0.1444, 0.19, 0.2344, 0.2775, 0.3194, 0.36, 0.3994, 0.4375, 0.4744, 0.51, 0.5444, 0.5775, 0.6094, 0.64, 0.6694, 0.6975, 0.7244, 0.75, 0.7744, 0.7975, 0.8194, 0.84, 0.8594, 0.8775, 0.8944, 0.91, 0.9244, 0.9375, 0.9494, 0.96, 0.9694, 0.9775, 0.9844, 0.99, 0.9944, 0.9975, 0.9994, 1); } 1.4286% { background-color: var(--color-1); } 33.3333% { background-color: var(--color-1); } 52.381% { background-color: var(--color-5); } 80.9524% { background-color: var(--color-5); } 100% { background-color: var(--color-3); } }
 @keyframes day-span-dy-rule-scale { 0% { scale: 0 1; } 0.002% { scale: 0.0011 1; } 100% { scale: 1; } }
 @keyframes day-img-dy-view-clippath { 0% { clip-path: inset(100% 0% 0%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
 }
+}
 </style>
-<style data-8b-part="scene:included">
+<style data-8b-part="scene:included" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --included-div-m-surface-tx { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --included-div-m-surface-ty { syntax: '<number>'; inherits: true; initial-value: 24; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-640c4e: linear(0, 0.1444, 0.278, 0.4011, 0.514, 0.6172, 0.711, 0.7958, 0.872, 0.9399, 1, 1.0526, 1.098, 1.1367, 1.169, 1.1953, 1.216, 1.2314, 1.242, 1.2481, 1.25, 1.2482, 1.243, 1.2348, 1.224, 1.2109, 1.196, 1.1796, 1.162, 1.1437, 1.125, 1.1063, 1.088, 1.0704, 1.054, 1.0391, 1.026, 1.0152, 1.007, 1.0018, 1); --ease-power3-inout: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.0019, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0457, 0.0648, 0.0892, 0.1201, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9543, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9998, 1, 1, 1); }
-[data-8b-live] #included .in__ticket { view-timeline: --included-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #included .in__list > li:nth-of-type(-n+6) > .in__hole { animation-name: included-span-in-hole-scale; animation-timing-function: var(--ease-640c4e); }
-[data-8b-live] #included .in__list > li:nth-of-type(-n+6) > .in__hole, [data-8b-live] #included .in__stub { animation-timeline: --included-t1; animation-fill-mode: both; transform: none; }
-[data-8b-live] #included .in__list > li:nth-of-type(1) > .in__hole { animation-range: cover 22vh cover calc(12.963% + 18.3704vh); }
-[data-8b-live] #included .in__list > li:nth-of-type(2) > .in__hole { animation-range: cover calc(3.3333% + 21.0667vh) cover calc(16.2963% + 17.437vh); }
-[data-8b-live] #included .in__list > li:nth-of-type(3) > .in__hole { animation-range: cover calc(6.6667% + 20.1333vh) cover calc(19.6296% + 16.5037vh); }
-[data-8b-live] #included .in__list > li:nth-of-type(4) > .in__hole { animation-range: cover calc(10% + 19.2vh) cover calc(22.963% + 15.5704vh); }
-[data-8b-live] #included .in__list > li:nth-of-type(5) > .in__hole { animation-range: cover calc(13.3333% + 18.2667vh) cover calc(26.2963% + 14.637vh); }
-[data-8b-live] #included .in__list > li:nth-of-type(6) > .in__hole { animation-range: cover calc(16.6667% + 17.3333vh) cover calc(29.6296% + 13.7037vh); }
-[data-8b-live] #included .in__stub { animation-range: cover calc(20.3704% + 16.2963vh) cover calc(50% + 8vh); animation-timing-function: var(--ease-power3-inout), cubic-bezier(0.76, 0, 0.24, 1); }
+html { --ease-607dfc: linear(0, 0.1221 2.1%, 0.2364 4.2%, 0.3433 6.3%, 0.4474 8.5%, 0.5439 10.7%, 0.6328 12.9%, 0.7146 15.1%, 0.7926 17.4%, 0.8633 19.7%, 0.927 22%, 0.9863 24.4%, 1.0386 26.8%, 1.0842 29.2%, 1.125 31.7%, 1.1593 34.2%, 1.1885 36.8%, 1.2084 39%, 1.224 41.2%, 1.2358 43.4%, 1.2441 45.7%, 1.2489 48.1%, 1.2499 50.5%, 1.2474 53%, 1.2413 55.6%, 1.2336 57.8%, 1.2235 60.1%, 1.1954 65.1%, 1.1627 69.9%, 1.0753 81.8%, 1.0534 85.1%, 1.0357 88.1%, 1.0196 91.4%, 1.0087 94.4%, 1.0021 97.3%, 1); --ease-power3-inout: linear(0, 0.002 12.5%, 0.0058 16.4%, 0.0123 19.8%, 0.0228 23.1%, 0.0371 26.1%, 0.0558 28.9%, 0.0788 31.5%, 0.0949 33%, 0.112 34.4%, 0.1314 35.8%, 0.1516 37.1%, 0.1739 38.4%, 0.1987 39.7%, 0.2239 40.9%, 0.2513 42.1%, 0.2812 43.3%, 0.3109 44.4%, 0.3429 45.5%, 0.3773 46.6%, 0.4426 48.5%, 0.5426 51.1%, 0.5927 52.5%, 0.648 54.2%, 0.7002 56%, 0.729 57.1%, 0.7558 58.2%, 0.8033 60.4%, 0.8451 62.7%, 0.8827 65.2%, 0.9004 66.6%, 0.9172 68.1%, 0.9317 69.6%, 0.945 71.2%, 0.9662 74.5%, 0.9816 78.1%, 0.9912 81.8%, 0.9971 86.2%, 0.9995 91.3%, 1); }
+#included .in__ticket { view-timeline: --included-t1 block; view-timeline-inset: 0; }
+#included .in__list > li:nth-of-type(-n+6) > .in__hole { animation-name: included-span-in-hole-scale; animation-timing-function: var(--ease-607dfc); }
+#included .in__list > li:nth-of-type(-n+6) > .in__hole, #included .in__stub { animation-timeline: --included-t1; animation-fill-mode: both; transform: none; }
+#included .in__list > li:nth-of-type(1) > .in__hole { animation-range: cover 22vh cover calc(12.963% + 18.3704vh); }
+#included .in__list > li:nth-of-type(2) > .in__hole { animation-range: cover calc(3.3333% + 21.0667vh) cover calc(16.2963% + 17.437vh); }
+#included .in__list > li:nth-of-type(3) > .in__hole { animation-range: cover calc(6.6667% + 20.1333vh) cover calc(19.6296% + 16.5037vh); }
+#included .in__list > li:nth-of-type(4) > .in__hole { animation-range: cover calc(10% + 19.2vh) cover calc(22.963% + 15.5704vh); }
+#included .in__list > li:nth-of-type(5) > .in__hole { animation-range: cover calc(13.3333% + 18.2667vh) cover calc(26.2963% + 14.637vh); }
+#included .in__list > li:nth-of-type(6) > .in__hole { animation-range: cover calc(16.6667% + 17.3333vh) cover calc(29.6296% + 13.7037vh); }
+#included .in__stub { animation-range: cover calc(20.3704% + 16.2963vh) cover calc(50% + 8vh); animation-timing-function: var(--ease-power3-inout); }
 @keyframes included-span-in-hole-scale { 0% { scale: 0; } 0.002% { scale: 0.0017; } 100% { scale: 1; } }
-@keyframes included-div-m-surface-translate-d { 0% { translate: var(--included-stub-x, 0px) 0px; } 100% { translate: 0px 1.5rem; } }
-@keyframes included-div-m-surface-translate-m { 0% { translate: 0px var(--included-stub-y, 0px); } 100% { translate: 0px 0.5rem; } }
 @keyframes included-div-m-surface-rotate-d { 0% { rotate: 0deg; } 100% { rotate: 4deg; } }
 @keyframes included-div-m-surface-rotate-m { 0% { rotate: 0deg; } 100% { rotate: 2.5deg; } }
+@keyframes included-div-m-surface---included-div-m-surface-tx { 0% { --included-div-m-surface-tx: 0.99629; } 100% { --included-div-m-surface-tx: 0; } }
+@keyframes included-div-m-surface---included-div-m-surface-ty { 0% { --included-div-m-surface-ty: 0; } 100% { --included-div-m-surface-ty: 24; } }
+@keyframes included-div-m-surface-translate { 0% { translate: 0px -32px; } 100% { translate: 0px 8px; } }
 @media (min-width: 861px) {
-  [data-8b-live] #included .in__stub { animation-name: included-div-m-surface-translate-d, included-div-m-surface-rotate-d; }
+  #included .in__stub { animation-name: included-div-m-surface-rotate-d, included-div-m-surface---included-div-m-surface-tx, included-div-m-surface---included-div-m-surface-ty; translate: calc(var(--included-div-m-surface-tx) * (var(--included-m2-x) + var(--included-m2-w) - var(--included-m1-x))) calc(var(--included-div-m-surface-ty) * 1px); }
 }
 @media (max-width: 860px) {
-  [data-8b-live] #included .in__stub { animation-name: included-div-m-surface-translate-m, included-div-m-surface-rotate-m; }
+  #included .in__stub { animation-name: included-div-m-surface-translate, included-div-m-surface-rotate-m; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:private">
+<style data-8b-part="scene:private" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --private-div-pv-ribbon-ty { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #private .pv__stage { view-timeline: --private-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #private .pv__band, [data-8b-live] #private .pv__ribbon, [data-8b-live] #private .pv__photo > img { animation-timeline: --private-t1; animation-range: cover 15vh cover calc(50% + 5vh); animation-fill-mode: both; transform: none; }
-[data-8b-live] #private .pv__band { animation-name: private-div-pv-band-rotate; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-[data-8b-live] #private .pv__ribbon { animation-name: private-div-pv-ribbon-rotate, private-div-pv-ribbon-translate; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1), var(--ease-power2-inout); }
-[data-8b-live] #private .pv__photo > img { animation-name: private-figure-pv-photo-img-scale; animation-timing-function: linear; }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#private .pv__stage { view-timeline: --private-t1 block; view-timeline-inset: 0; }
+#private .pv__band, #private .pv__ribbon, #private .pv__photo > img { animation-timeline: --private-t1; animation-range: cover 15vh cover calc(50% + 5vh); animation-fill-mode: both; transform: none; }
+#private .pv__band { animation-name: private-div-pv-band-rotate; animation-timing-function: var(--ease-power2-inout); }
+#private .pv__ribbon { animation-timing-function: var(--ease-power2-inout); translate: 0px calc(var(--private-div-pv-ribbon-ty) * (var(--private-m4-y) + var(--private-m4-h) / 2 - var(--private-m3-y) - var(--private-m3-h) / 2)); }
+#private .pv__photo > img { animation-name: private-figure-pv-photo-img-scale; animation-timing-function: linear; }
 @keyframes private-div-pv-band-rotate { 0% { rotate: 0deg; } 100% { rotate: -5deg; } }
 @keyframes private-div-pv-ribbon-rotate { 0% { rotate: 0deg; } 100% { rotate: 7deg; } }
-@keyframes private-div-pv-ribbon-translate { 0% { translate: 0px var(--private-ribbon-y, 0px); } 100% { translate: 0px 0px; } }
+@keyframes private-div-pv-ribbon---private-div-pv-ribbon-ty-d { 0% { --private-div-pv-ribbon-ty: 1.00052; } 100% { --private-div-pv-ribbon-ty: 0; } }
+@keyframes private-div-pv-ribbon---private-div-pv-ribbon-ty-m { 0% { --private-div-pv-ribbon-ty: 0.99968; } 100% { --private-div-pv-ribbon-ty: 0; } }
 @keyframes private-figure-pv-photo-img-scale { 0% { scale: 1.22; } 100% { scale: 1; } }
+@media (min-width: 861px) {
+  #private .pv__ribbon { animation-name: private-div-pv-ribbon-rotate, private-div-pv-ribbon---private-div-pv-ribbon-ty-d; }
+}
+@media (max-width: 860px) {
+  #private .pv__ribbon { animation-name: private-div-pv-ribbon-rotate, private-div-pv-ribbon---private-div-pv-ribbon-ty-m; }
+}
+}
 }
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
 </head>
 <body>
 <!-- navigation: fixed bar: numbered badge and name, six links, Ask for a seat button and a menu button; a menu panel with seven links; hides on scroll down -->
-<header id="nav" data-8b-section="navigation">
+<header id="nav" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="112px">
   <nav class="nav__bar" aria-label="Main">
     <a class="nav__brand" href="#opening" aria-label="Binario Tre, back to the top"><span class="nav__badge" aria-hidden="true">3</span><span>Binario Tre</span></a>
     <div class="nav__links">
@@ -677,10 +721,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <a class="m-link" href="#faq">Questions</a>
     </div>
     <a class="m-btn nav__cta" href="#contact"><span class="m-btn__label" data-label="Ask for a seat">Ask for a seat</span></a>
-    <button class="m-btn nav__menu" type="button" aria-expanded="false" aria-controls="nav-panel"><span class="m-btn__label" data-label="Menu">Menu</span></button>
+    <button class="m-btn nav__menu" type="button" popovertarget="nav-panel"><span class="m-btn__label" data-label="Menu">Menu</span></button>
   </nav>
-  <div class="nav__panel" id="nav-panel" hidden>
-    <button class="m-btn nav__close" type="button"><span class="m-btn__label" data-label="Close">Close</span></button>
+  <div class="nav__panel" id="nav-panel" popover>
+    <button class="m-btn nav__close" type="button" popovertarget="nav-panel" popovertargetaction="hide" autofocus><span class="m-btn__label" data-label="Close">Close</span></button>
     <a href="#route">Stops</a>
     <a href="#journeys">Lines</a>
     <a href="#hosts">Hosts</a>
@@ -712,8 +756,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
     <div class="m-bars op__band" aria-hidden="true"><span class="m-bars__run"><span class="m-bars__track"></span></span></div>
   </div>
-  <div class="op__two">
-    <figure class="m-window op__window"><img class="op__still" src="https://images.unsplash.com/photo-1657544942407-5917cda9dd0e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8dmFsJTIwZCUyN29yY2lhfGVufDF8MHx8fDE3OTEzNjU4Mjl8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=60" alt="" width="1600" height="1000"></figure>
+  <div class="op__two" data-8b-box="opening-two@section">
+    <figure class="m-window op__window" data-8b-box="opening-window@section"><img class="op__still" src="https://images.unsplash.com/photo-1657544942407-5917cda9dd0e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8dmFsJTIwZCUyN29yY2lhfGVufDF8MHx8fDE3OTEzNjU4Mjl8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=60" alt="" width="1600" height="1000"></figure>
     <div class="op__text">
       <h2 class="m-text-2">Every line runs the same way</h2>
       <p class="m-text">We leave Florence on a Monday morning by regional train. Three towns, a day and a half in each, a working studio opened for us at every one, family-run rooms and long dinners. Back on platform three on Friday afternoon.</p>
@@ -731,26 +775,29 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-2" id="route-title">The Tuscan line</h2>
     <p class="m-text-4">Florence to Prato, Carrara and San Miniato, and back to Florence. Each stop opens when the train gets there.</p>
   </div>
-  <div class="rt__track">
-    <div class="rt__line" aria-hidden="true"><span class="rt__rail"></span><span class="rt__done"></span><span class="rt__marker"></span></div>
-    <ol class="rt__stops" data-8b-items=":scope > .rt__stop">
-      <li class="rt__stop">
+  <div class="rt__track" data-8b-box="route-track@section">
+    <div class="rt__line" aria-hidden="true"><span class="rt__rail"></span><span class="rt__done"></span><span class="rt__marker" data-8b-box="route-marker@section"></span></div>
+    <ol class="rt__stops" data-8b-items>
+      <li class="rt__stop" data-8b-box="route-s0@section">
         <figure class="rt__photo"><img src="https://images.unsplash.com/photo-1632932580949-3182167aaebb?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8d29vbCUyMGZhYnJpYyUyMGxvb218ZW58MXwwfHx8MTc5MTM2NTg1MXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=580&q=60" alt="Bales of spun wool stacked on an old wooden cart in a mill" width="1600" height="1067" loading="lazy"></figure>
         <p class="m-text-3 rt__when">Stop 1 · Monday 09:41</p>
         <h3 class="m-text-5">Prato</h3>
         <p class="m-text">The wool mill. Old coats have been carded and re-spun here since 1890; Elena opens the carding room and an archive of forty thousand swatches kept in shoe boxes.</p>
+        <div class="rt__lock" aria-hidden="true" data-8b-items><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       </li>
-      <li class="rt__stop">
+      <li class="rt__stop" data-8b-box="route-s1@section">
         <figure class="rt__photo"><img src="https://images.unsplash.com/photo-1772543983082-a8a8051ab612?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8bWFyYmxlJTIwYmxvY2tzJTIwcXVhcnJ5fGVufDF8MHx8fDE3OTEzNjU4NTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=580&q=60" alt="A white marble quarry cut into terraces, machines working on the floor" width="1600" height="1068" loading="lazy"></figure>
         <p class="m-text-3 rt__when">Stop 2 · Tuesday 14:20</p>
         <h3 class="m-text-5">Carrara</h3>
         <p class="m-text">The quarry and the bench. Up to the Colonnata faces by jeep, then down to Marco's studio, where you rough out a small block of your own.</p>
+        <div class="rt__lock" aria-hidden="true" data-8b-items><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       </li>
-      <li class="rt__stop">
+      <li class="rt__stop" data-8b-box="route-s2@section">
         <figure class="rt__photo"><img src="https://images.unsplash.com/photo-1650274962056-d05ef8d11262?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8aGlsbCUyMHRvd24lMjB0dXNjYW55JTIwZXZlbmluZ3xlbnwxfDB8fHwxNzkxMzY1ODgxfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=580&q=60" alt="A hill town of towers in golden evening haze above vineyards" width="1600" height="1067" loading="lazy"></figure>
         <p class="m-text-3 rt__when">Stop 3 · Thursday 10:05</p>
         <h3 class="m-text-5">San Miniato</h3>
         <p class="m-text">The leather bench. Giulia makes twenty pairs of shoes a year; you trace, cut and edge a card wallet that goes home in your pocket.</p>
+        <div class="rt__lock" aria-hidden="true" data-8b-items><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       </li>
     </ol>
   </div>
@@ -761,10 +808,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-2" id="journeys-title">Four lines for 2027</h2>
     <p class="m-text-4">Every line runs Monday to Friday from Florence. Prices are per person sharing a room, trains, rooms and studios included.</p>
   </div>
-  <div class="jr__table" data-8b-items=":scope > .jr__ticket" data-8b-fixed="4">
-    <article class="m-surface jr__ticket" style="--journeys-article-m-surface-rotate-from: -13.2deg; --journeys-article-m-surface-rotate-to: -1.2deg">
+  <div class="jr__table" data-8b-items data-8b-fixed="4" data-8b-box="journeys-table@section">
+    <article class="m-surface jr__ticket" data-8b-box="journeys-card journeys-c0@section" style="--journeys-article-m-surface-rotate-from: -13.2deg; --journeys-article-m-surface-rotate-to: -1.2deg">
       <div class="m-surface__body">
-        <figure class="jr__photo"><img src="https://images.unsplash.com/photo-1653843034003-467e337f4c99?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8dmFsJTIwZCUyN29yY2lhfGVufDF8MHx8fDE3OTEzNjU4Mjl8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=690&q=60" alt="A road lined with cypress trees winding across golden Tuscan fields" width="1600" height="901" loading="lazy"></figure>
+        <figure class="jr__photo"><img src="https://images.unsplash.com/photo-1653843034003-467e337f4c99?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8dmFsJTIwZCUyN29yY2lhfGVufDF8MHx8fDE3OTEzNjU4Mjl8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=520&q=60" alt="A road lined with cypress trees winding across golden Tuscan fields" width="1600" height="901" loading="lazy"></figure>
         <div class="jr__info">
           <h3 class="m-text-5">The Tuscan Line</h3>
           <p class="m-text-3 jr__stops">Prato · Carrara · San Miniato</p>
@@ -773,9 +820,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </div>
       </div>
     </article>
-    <article class="m-surface jr__ticket" style="--journeys-article-m-surface-rotate-from: 10.4deg; --journeys-article-m-surface-rotate-to: 1.4deg">
+    <article class="m-surface jr__ticket" data-8b-box="journeys-card journeys-c1@section" style="--journeys-article-m-surface-rotate-from: 10.4deg; --journeys-article-m-surface-rotate-to: 1.4deg">
       <div class="m-surface__body">
-        <figure class="jr__photo"><img src="https://images.unsplash.com/photo-1595359170695-7d7df4f23d4a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8dW1icmlhfGVufDF8MHx8fDE3OTEzNjc1NTF8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=540&q=60" alt="An Umbrian hill town above a field of red poppies" width="1600" height="1118" loading="lazy"></figure>
+        <figure class="jr__photo"><img src="https://images.unsplash.com/photo-1595359170695-7d7df4f23d4a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8dW1icmlhfGVufDF8MHx8fDE3OTEzNjc1NTF8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=510&q=60" alt="An Umbrian hill town above a field of red poppies" width="1600" height="1118" loading="lazy"></figure>
         <div class="jr__info">
           <h3 class="m-text-5">The Umbrian Line</h3>
           <p class="m-text-3 jr__stops">Deruta · Montefalco · Spello</p>
@@ -784,9 +831,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </div>
       </div>
     </article>
-    <article class="m-surface jr__ticket" style="--journeys-article-m-surface-rotate-from: -5.2deg; --journeys-article-m-surface-rotate-to: 0.8deg">
+    <article class="m-surface jr__ticket" data-8b-box="journeys-card journeys-c2@section" style="--journeys-article-m-surface-rotate-from: -5.2deg; --journeys-article-m-surface-rotate-to: 0.8deg">
       <div class="m-surface__body">
-        <figure class="jr__photo"><img src="https://images.unsplash.com/photo-1786339904237-65732cd9a192?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8aXRhbGlhbiUyMHRyYWluJTIwc3RhdGlvbiUyMHBsYXRmb3JtfGVufDF8MHx8fDE3OTEzNjU4Nzh8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=520&q=60" alt="A small station platform above the sea on the Ligurian coast" width="1600" height="1067" loading="lazy"></figure>
+        <figure class="jr__photo"><img src="https://images.unsplash.com/photo-1786339904237-65732cd9a192?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8aXRhbGlhbiUyMHRyYWluJTIwc3RhdGlvbiUyMHBsYXRmb3JtfGVufDF8MHx8fDE3OTEzNjU4Nzh8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=510&q=60" alt="A small station platform above the sea on the Ligurian coast" width="1600" height="1067" loading="lazy"></figure>
         <div class="jr__info">
           <h3 class="m-text-5">The Riviera Line</h3>
           <p class="m-text-3 jr__stops">Camogli · Chiavari · Manarola</p>
@@ -795,9 +842,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </div>
       </div>
     </article>
-    <article class="m-surface jr__ticket" style="--journeys-article-m-surface-rotate-from: 15.4deg; --journeys-article-m-surface-rotate-to: 1.4deg">
+    <article class="m-surface jr__ticket" data-8b-box="journeys-card journeys-c3@section" style="--journeys-article-m-surface-rotate-from: 15.4deg; --journeys-article-m-surface-rotate-to: 1.4deg">
       <div class="m-surface__body">
-        <figure class="jr__photo"><img src="https://images.unsplash.com/photo-1606075160216-aeaa1b0aa1ec?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8bGFuZ2hlJTIwdmluZXlhcmRzfGVufDF8MHx8fDE3OTEzNjc1MTh8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=610&q=60" alt="Rows of autumn vines running toward distant hills" width="1600" height="1060" loading="lazy"></figure>
+        <figure class="jr__photo"><img src="https://images.unsplash.com/photo-1606075160216-aeaa1b0aa1ec?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8bGFuZ2hlJTIwdmluZXlhcmRzfGVufDF8MHx8fDE3OTEzNjc1MTh8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=510&q=60" alt="Rows of autumn vines running toward distant hills" width="1600" height="1060" loading="lazy"></figure>
         <div class="jr__info">
           <h3 class="m-text-5">The Langhe Line</h3>
           <p class="m-text-3 jr__stops">Alba · Barolo · Bra</p>
@@ -814,21 +861,21 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-2" id="hosts-title" data-8b-motion="glide">Who waits at each stop</h2>
     <p class="m-text-4">Not guides: people at work, who let twelve strangers into the room for a morning and keep working while they explain.</p>
   </div>
-  <ul class="hs__list" data-8b-items=":scope > .hs__host">
+  <ul class="hs__list" data-8b-items>
     <li class="hs__host">
-      <figure class="m-window hs__photo" data-8b-motion="window"><img src="https://images.unsplash.com/photo-1597371140946-cfd3dd5a76b9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8d29vbCUyMGZhYnJpYyUyMGxvb218ZW58MXwwfHx8MTc5MTM2NTg1MXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=790&q=60" alt="Hands guiding white warp threads at a wooden hand loom" width="1600" height="1040" loading="lazy"></figure>
+      <figure class="m-window hs__photo" data-8b-motion="window"><img src="https://images.unsplash.com/photo-1597371140946-cfd3dd5a76b9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8d29vbCUyMGZhYnJpYyUyMGxvb218ZW58MXwwfHx8MTc5MTM2NTg1MXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=670&q=60" alt="Hands guiding white warp threads at a wooden hand loom" width="1600" height="1040" loading="lazy"></figure>
       <h3 class="m-text-5">Elena Mati</h3>
       <p class="m-text-3 hs__role">Mill archivist · Prato</p>
       <p class="m-text hs__quote">“Every swatch in here was cut from a coat somebody wore out. I can tell you whose.”</p>
     </li>
     <li class="hs__host">
-      <figure class="m-window hs__photo" data-8b-motion="window"><img src="https://images.unsplash.com/photo-1694438058376-f7af2f661ac2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8c3RvbmUlMjBjYXJ2aW5nJTIwY2hpc2VsJTIwaGFuZHN8ZW58MXwwfHx8MTc5MTM2ODU0MXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=770&q=60" alt="Hands working a dark stone carving with a hand tool" width="1600" height="1067" loading="lazy"></figure>
+      <figure class="m-window hs__photo" data-8b-motion="window"><img src="https://images.unsplash.com/photo-1694438058376-f7af2f661ac2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8c3RvbmUlMjBjYXJ2aW5nJTIwY2hpc2VsJTIwaGFuZHN8ZW58MXwwfHx8MTc5MTM2ODU0MXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=650&q=60" alt="Hands working a dark stone carving with a hand tool" width="1600" height="1067" loading="lazy"></figure>
       <h3 class="m-text-5">Marco Bertozzi</h3>
       <p class="m-text-3 hs__role">Stone carver · Carrara</p>
       <p class="m-text hs__quote">“The block tells you where it wants to split. I just listen a little faster than most.”</p>
     </li>
     <li class="hs__host">
-      <figure class="m-window hs__photo" data-8b-motion="window"><img src="https://images.unsplash.com/photo-1787005241178-c9006ea9610b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8c2hvZW1ha2VyJTIwd29ya3Nob3AlMjBoYW5kc3xlbnwxfDB8fHwxNzkxMzY1ODU0fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=770&q=60" alt="A hand tracing a paper pattern onto brown leather with a pen" width="1600" height="1067" loading="lazy"></figure>
+      <figure class="m-window hs__photo" data-8b-motion="window"><img src="https://images.unsplash.com/photo-1787005241178-c9006ea9610b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8c2hvZW1ha2VyJTIwd29ya3Nob3AlMjBoYW5kc3xlbnwxfDB8fHwxNzkxMzY1ODU0fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=650&q=60" alt="A hand tracing a paper pattern onto brown leather with a pen" width="1600" height="1067" loading="lazy"></figure>
       <h3 class="m-text-5">Giulia Ferro</h3>
       <p class="m-text-3 hs__role">Shoemaker · San Miniato</p>
       <p class="m-text hs__quote">“A pair takes me forty hours. You will see the first four, and they are the important ones.”</p>
@@ -847,7 +894,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
     <div class="dy__copy">
       <h2 class="m-text-2" id="day-title">A day on the line</h2>
-      <ol class="dy__steps" data-8b-items=":scope > .dy__step">
+      <ol class="dy__steps" data-8b-items>
         <li class="dy__step">
           <p class="m-text-5 dy__time"><time>07:52</time></p>
           <h3 class="m-text-5">Platform three</h3>
@@ -882,7 +929,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <table>
         <caption class="visually-hidden">Departures in 2027 with seats left and price per person</caption>
         <thead><tr><th class="m-text-3" scope="col">Line</th><th class="m-text-3" scope="col">Dates</th><th class="m-text-3" scope="col">Seats left</th><th class="m-text-3" scope="col">Per person</th><th scope="col"><span class="visually-hidden">Reserve</span></th></tr></thead>
-        <tbody data-8b-items=":scope > tr">
+        <tbody data-8b-items>
           <tr><td class="m-text-5 dp__line">Tuscan</td><td class="m-text">12–16 April</td><td class="m-text">4 of 12</td><td class="m-text dp__price">€2,480</td><td class="dp__go"><a class="m-link" href="#contact">Reserve</a></td></tr>
           <tr><td class="m-text-5 dp__line">Umbrian</td><td class="m-text">3–7 May</td><td class="m-text">7 of 12</td><td class="m-text dp__price">€2,390</td><td class="dp__go"><a class="m-link" href="#contact">Reserve</a></td></tr>
           <tr><td class="m-text-5 dp__line">Riviera</td><td class="m-text">24–28 May</td><td class="m-text">2 of 12</td><td class="m-text dp__price">€2,650</td><td class="dp__go"><a class="m-link" href="#contact">Reserve</a></td></tr>
@@ -903,7 +950,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <p class="m-text-4">One price from the Monday platform to the Friday platform. The stub lists what stays with you.</p>
   </div>
   <div class="in__ticket">
-    <div class="m-surface in__main">
+    <div class="m-surface in__main" data-8b-box="included-m2@section">
       <div class="m-surface__body">
         <h3 class="m-text-5">Covered</h3>
         <ul class="in__list">
@@ -917,7 +964,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="m-text in__price">From <strong>€2,390</strong> per person sharing · single room +€340</p>
       </div>
     </div>
-    <div class="m-surface in__stub">
+    <div class="m-surface in__stub" data-8b-box="included-m1@section">
       <div class="m-surface__body">
         <h3 class="m-text-5">Not covered</h3>
         <ul>
@@ -936,7 +983,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-2" id="faq-title" data-8b-motion="glide">Before you book</h2>
     <p class="m-text-4">The questions people ask us on the phone, answered the way we answer them there.</p>
   </div>
-  <div class="fq__list" data-8b-items=":scope > details">
+  <div class="fq__list" data-8b-items>
     <details><summary><span class="m-text-5">How fit do I need to be?</span></summary><p class="m-text">Walks stay under five kilometres a day, mostly on cobbles and some steps. The Carrara quarry is reached by jeep.</p></details>
     <details><summary><span class="m-text-5">What happens to my luggage?</span></summary><p class="m-text">One case each travels by van between hotels, so on the train you only carry a day bag.</p></details>
     <details><summary><span class="m-text-5">Can I come on my own?</span></summary><p class="m-text">About half our travellers do. A single room costs €340 more and we never pair strangers.</p></details>
@@ -949,8 +996,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="private" data-8b-section="private" aria-labelledby="private-title">
   <div class="pv__stage">
     <figure class="pv__photo"><img src="https://images.unsplash.com/photo-1681407980086-971a5defe219?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8bG9uZyUyMHRhYmxlJTIwZGlubmVyJTIwb3V0ZG9vciUyMGl0YWx5fGVufDF8MHx8fDE3OTEzNjU4ODB8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=60" alt="A long outdoor table set with glasses for a large group" width="1600" height="1067" loading="lazy"></figure>
-    <div class="pv__ribbon" aria-hidden="true"></div>
-    <div class="pv__band">
+    <div class="pv__ribbon" aria-hidden="true" data-8b-box="private-m3@section"></div>
+    <div class="pv__band" data-8b-box="private-m4@section">
       <div class="pv__inner">
         <h2 class="m-text-2" id="private-title">Hire the whole carriage</h2>
         <div class="pv__side">
@@ -973,7 +1020,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <div><dt class="m-text-3">Phone</dt><dd class="m-text"><a data-8b-placeholder="phone" class="m-link" href="tel:+390550000000">+39 055 000 0000</a></dd></div>
         <div><dt class="m-text-3">Email</dt><dd class="m-text"><a data-8b-placeholder="email" class="m-link" href="mailto:posti@binario-tre.example">posti@binario-tre.example</a></dd></div>
       </dl>
-      <figure class="m-window ct__photo" data-8b-motion="window"><img src="https://images.unsplash.com/photo-1708110874093-eae1241d1b74?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8dmludGFnZSUyMHRyYWluJTIwY29tcGFydG1lbnR8ZW58MXwwfHx8MTc5MTM2NTg3OHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=640&q=60" alt="The open door of an old train carriage looking down its empty aisle" width="1600" height="1065" loading="lazy"></figure>
+      <figure class="m-window ct__photo" data-8b-motion="window"><img src="https://images.unsplash.com/photo-1708110874093-eae1241d1b74?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8dmludGFnZSUyMHRyYWluJTIwY29tcGFydG1lbnR8ZW58MXwwfHx8MTc5MTM2NTg3OHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=550&q=60" alt="The open door of an old train carriage looking down its empty aisle" width="1600" height="1065" loading="lazy"></figure>
     </div>
     <form data-8b-placeholder="form" class="m-surface ct__form" action="#" method="post">
       <div class="m-surface__body">
@@ -1004,108 +1051,81 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
   <p class="ft__small">© 2026 Binario Tre Viaggi S.r.l. · Licensed tour operator, Regione Toscana · VAT IT 00000000000 · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p>
 </footer>
-<script data-8b-part="section-script:contact">
+<script data-8b-part="8b">
 (() => {
-  const form = document.querySelector('#contact .ct__form');
-  const status = form.querySelector('.ct__status');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    status.textContent = status.dataset.sent;
-    form.reset();
-  });
-})();
-</script>
-<script data-8b-part="section-script:nav">
-(() => {
-  const nav = document.getElementById('nav');
-  const menu = nav.querySelector('.nav__menu');
-  const panel = nav.querySelector('.nav__panel');
-  const close = nav.querySelector('.nav__close');
-  const setOpen = open => {
-    panel.hidden = !open;
-    menu.setAttribute('aria-expanded', String(open));
-    if (open) { window.motionKit?.wheel?.stop(); close.focus(); } else { window.motionKit?.wheel?.start(); }
-  };
-  menu.addEventListener('click', () => setOpen(true));
-  close.addEventListener('click', () => { setOpen(false); menu.focus(); });
-  panel.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) { setOpen(false); menu.focus(); } });
-  let last = window.scrollY;
-  let travel = 0;
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    const delta = y - last;
-    last = y;
-    if (Math.sign(delta) !== Math.sign(travel)) travel = 0;
-    travel += delta;
-    if (y < 120 || travel < -24) nav.classList.remove('is-hidden');
-    else if (travel > 24 && panel.hidden) nav.classList.add('is-hidden');
-  }, { passive: true });
-  nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
-})();
-</script>
-<script data-8b-part="section-script:opening">
-(() => {
-  const section = document.getElementById('opening');
-  if (!('IntersectionObserver' in window)) return;
-  const watch = (node, name) => new IntersectionObserver(([entry]) => section.classList.toggle(name, !entry.isIntersecting)).observe(node);
-  watch(section, 'is-view-off');
-  watch(section.querySelector('.op__band'), 'is-band-off');
-})();
-</script>
-<script data-8b-part="motion-kit">
-(() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
-document.fonts?.ready.then(remeasure);
+document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1119,156 +1139,138 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
-return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
+});
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
 const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
-});
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-8b-off', !entry.isIntersecting)));
-const watched = new WeakSet();
-const scan = () => document.getAnimations().forEach(animation => {
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+const split = element => {
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+let index = 0;
+for (const node of texts) {
+const fragment = document.createDocumentFragment();
+for (const piece of node.data.split(/(\s+)/)) {
+if (!piece) continue;
+if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+const word = span('w');
+if (mode === 'chars') {
+word.setAttribute('aria-hidden', 'true');
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
+fragment.append(word);
+}
+node.replaceWith(fragment);
+}
+if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+if (mode === 'lines') {
+const lines = [];
+let top = null;
+for (const child of [...element.childNodes]) {
+const probe = child.nodeType === 1 ? child : null;
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
+if (!lines.length) lines.push([]);
+lines.at(-1).push(child);
+}
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
+index = lines.length;
+widths.set(element, element.clientWidth);
+}
+element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
+};
+const pending = [];
+let busy = false;
+const drain = () => {
+if (busy) return;
+const element = pending.shift();
+if (!element) return;
+busy = true;
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
+};
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
+const watch = new IntersectionObserver(entries => {
+entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
+loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
+});
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-watched.add(element);
-watch.observe(element);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
-})();
-(() => {
-const kit = window.motionKit;
-kit.track = () => {};
-if (!kit.live) return;
-const named = { top: 0, center: 0.5, bottom: 1 };
-const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
-kit.track = (element, start, end, fn) => {
-const [s0, v0] = point(start), [s1, v1] = point(end);
-let queued = false;
-const run = () => {
-queued = false;
-const box = element.getBoundingClientRect(), vh = innerHeight;
-const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
-fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
 };
-addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
-kit.measure(run);
-};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:opening">
-motionKit.scene("opening", () => {
-  const section = document.getElementById("opening");
-  const view = section.querySelector(".op__view");
-  const photo = section.querySelector(".op__photo");
-  const still = section.querySelector(".op__still");
-  const two = section.querySelector(".op__two");
-  if (!view || !photo || !still || !two) throw new Error("opening: a node of the scene is missing");
-  const ease = p => p < 0.5 ? 4 * p * p * p : 1 - 4 * (1 - p) ** 3;
-  let last;
-  motionKit.track(two, "top bottom", "bottom top", progress => {
-    if (progress === last && (progress === 0 || progress === 1)) return;
-    last = progress;
-    const v = view.getBoundingClientRect(), box = still.getBoundingClientRect();
-    const e = ease(Math.min(1, Math.max(0, 1 - two.getBoundingClientRect().top / innerHeight)));
-    const radius = (parseFloat(getComputedStyle(still).borderTopLeftRadius) || 0) * e;
-    const top = Math.max(0, (box.top - v.top) * e), bottom = Math.max(0, (v.bottom - box.bottom) * e);
-    const left = Math.max(0, (box.left - v.left) * e), right = Math.max(0, (v.right - box.right) * e);
-    motionKit.set(view, { "clip-path": `inset(${top}px ${right}px ${bottom}px ${left}px round ${radius}px)` });
-  });
-  motionKit.measure(() => {
-    const box = still.getBoundingClientRect(), wall = two.getBoundingClientRect();
-    const centre = box.top - wall.top + box.height / 2;
-    const hills = photo.offsetTop + photo.offsetHeight * 0.44;
-    const room = innerHeight * 0.3;
-    motionKit.set(section, { "--opening-lift": `${Math.min(room, Math.max(-room, centre - hills))}px` });
-  });
-});
-</script>
-<script data-8b-part="scene-script:route">
-motionKit.scene("route", () => {
-  const make = (tag, attrs, ...children) => { const el = tag.startsWith('svg:') ? document.createElementNS('http://www.w3.org/2000/svg', tag.slice(4)) : document.createElement(tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); el.append(...children); return el; };
-  document.querySelectorAll("#route .rt__stops > .rt__stop").forEach((parent, i) => parent.append(make("div", { class: "rt__lock", "aria-hidden": "true" }, ...Array.from({ length: 8 }, (_, j) => make("span", {})))));
-  const line = document.querySelector("#route .rt__line");
-  const marker = line.querySelector(".rt__marker");
-  const stops = [...document.querySelectorAll("#route .rt__stop")];
-  motionKit.measure(() => {
-    const wide = matchMedia("(min-width: 861px)").matches;
-    const length = wide ? line.clientWidth : line.clientHeight;
-    const size = wide ? marker.offsetWidth : marker.offsetHeight;
-    const travel = length - size;
-    const vars = { "--route-from": `${-travel}px` };
-    stops.forEach((stop, i) => {
-      const spot = wide ? stop.offsetLeft + stop.offsetWidth / 2 - size / 2 : stop.offsetTop + 6;
-      const at = Math.min(travel, Math.max(0, spot));
-      vars[`--route-at-${i}`] = `${at - travel}px`;
-      vars[`--route-done-${i}`] = (at + size) / length;
-    });
-    motionKit.set(line, vars);
-  });
-});
-</script>
-<script data-8b-part="scene-script:journeys">
-motionKit.scene("journeys", () => {
-  const table = document.querySelector("#journeys .jr__table");
-  const tickets = [...table.querySelectorAll(".jr__ticket")];
-  motionKit.measure(() => {
-    const wide = matchMedia("(min-width: 861px)").matches;
-    const pileX = table.clientWidth / 2, pileY = tickets[0].offsetTop + tickets[0].offsetHeight / 2;
-    tickets.forEach((ticket, i) => {
-      const x = wide ? pileX - (ticket.offsetLeft + ticket.offsetWidth / 2) : 0;
-      const y = wide ? pileY - (ticket.offsetTop + ticket.offsetHeight / 2) : i ? tickets[i - 1].offsetTop - ticket.offsetTop : 0;
-      motionKit.set(ticket, { "--journeys-from-x": `${x}px`, "--journeys-from-y": `${y}px` });
-    });
-  });
-});
-</script>
-<script data-8b-part="scene-script:included">
-motionKit.scene("included", () => {
-  const main = document.querySelector("#included .in__main");
-  const stub = document.querySelector("#included .in__stub");
-  motionKit.measure(() => motionKit.set(stub, {
-    "--included-stub-x": `${main.offsetLeft + main.offsetWidth - stub.offsetLeft}px`,
-    "--included-stub-y": `${main.offsetTop + main.offsetHeight - stub.offsetTop}px`
-  }));
-});
-</script>
-<script data-8b-part="scene-script:private">
-motionKit.scene("private", () => {
-  const band = document.querySelector("#private .pv__band");
-  const ribbon = document.querySelector("#private .pv__ribbon");
-  motionKit.measure(() => motionKit.set(ribbon, { "--private-ribbon-y": `${band.offsetTop + band.offsetHeight / 2 - (ribbon.offsetTop + ribbon.offsetHeight / 2)}px` }));
-});
 </script>
 </body>
 </html>
