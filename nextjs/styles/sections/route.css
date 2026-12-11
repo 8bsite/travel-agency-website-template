@@ -1,0 +1,27 @@
+/* section:route: from the HTML version's <style data-8b-part="section:route"> block */
+@layer template.sections {
+#route { padding: var(--space-2) var(--space-1); background: var(--color-1); }
+#route .rt__head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem 4rem; align-items: end; margin-bottom: clamp(3rem, 6vw, 5rem); }
+#route .rt__track { position: relative; }
+#route .rt__line { position: relative; height: 2.4rem; margin-bottom: 2.75rem; }
+#route .rt__rail, #route .rt__done { position: absolute; left: 0; right: 0; top: 50%; height: 0.45rem; margin-top: -0.225rem; border-radius: var(--radius-2); }
+#route .rt__rail { background: var(--color-4); }
+#route .rt__done { background: var(--color-2); transform-origin: 0 50%; }
+#route .rt__marker { position: absolute; top: 50%; left: calc(100% - 3.8rem); width: 3.8rem; height: 1.7rem; margin-top: -0.85rem; border-radius: var(--radius-2); background: var(--color-6); border: 0.3rem solid var(--color-3); }
+#route .rt__stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
+#route .rt__stop { position: relative; display: grid; align-content: start; gap: 0.85rem; }
+#route .rt__stop::before { content: ""; position: absolute; left: 50%; top: -4.05rem; width: 1.3rem; height: 1.3rem; margin-left: -0.65rem; border-radius: 50%; background: var(--color-2); border: 0.3rem solid var(--color-3); }
+#route .rt__photo { aspect-ratio: 4 / 3.3; border-radius: var(--radius-1); overflow: hidden; margin-bottom: 0.6rem; }
+#route .rt__photo img { width: 100%; height: 100%; object-fit: cover; }
+#route .rt__when { color: var(--color-2); }
+#route .rt__stop h3 { font-size: clamp(1.6rem, 2.8vw, 2.4rem); }
+@media (max-width: 860px) {
+  #route .rt__head { grid-template-columns: 100%; }
+  #route .rt__line { position: absolute; left: 0; top: 0; bottom: 0; width: 2.4rem; height: auto; margin: 0; }
+  #route .rt__rail, #route .rt__done { left: 50%; right: auto; top: 0; bottom: 0; width: 0.45rem; height: auto; margin: 0 0 0 -0.225rem; }
+  #route .rt__done { transform-origin: 50% 0; }
+  #route .rt__marker { left: 50%; top: calc(100% - 3.8rem); width: 1.7rem; height: 3.8rem; margin: 0 0 0 -0.85rem; }
+  #route .rt__stops { grid-template-columns: 100%; gap: 3.5rem; padding-left: 3.6rem; }
+  #route .rt__stop::before { left: -2.95rem; top: 0.4rem; margin-left: 0; }
+}
+}

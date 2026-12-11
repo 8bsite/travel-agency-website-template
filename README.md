@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. This is a one-page site for <your tour or travel business: the journeys, stops and local hosts, price per person and what is included, departure dates with seats left, group size, office and how to book>. Replace the company, journeys, hosts, departures, prices and contacts first, then the photos. Keep every id, the gate script, the data-8b-section, data-8b-motion and data-8b-items attributes and four tickets; change both --len values with the words. Add no animation library. Never invent prices, dates, licences or contacts; ask me.
 ```
 
-With Claude Code, Cursor or Codex, this travel agency website template gives the agent index.html and AGENTS.md; the [Codex setup for these templates](https://8b.com/templates/for-codex/) explains how the CLI picks up AGENTS.md. In vibe coding, feed it the company, the four lines, the three hosts, the seven departures, prices and office details, then the photos and alt text. The agent leaves the ids, the selectors AGENTS.md lists and the data-8b-part, data-8b-motion and data-8b-section attributes alone, and asks you for dates, seats, terms and the licence line.
+With Claude Code, Cursor or Codex, this travel agency website template gives the agent index.html and AGENTS.md; for Codex, the page on a [Codex template](https://8b.com/templates/for-codex/) shows how the CLI picks up AGENTS.md. In vibe coding, feed it the company, the four lines, the three hosts, the seven departures, prices and office details, then the photos and alt text. The agent leaves the ids, the selectors AGENTS.md lists and the data-8b-part, data-8b-motion and data-8b-section attributes alone, and asks you for dates, seats, terms and the licence line.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=travel-agency-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -66,7 +66,7 @@ No. The form as delivered only validates the fields and displays a thank-you lin
 Leave alone every id, the gate script, the class names AGENTS.md lists and the data-8b-part, data-8b-motion, data-8b-section and data-8b-items attributes. The two --len values count the characters of the longer title line and the wordmark. The CSS times exactly four tickets, three stops and six ticket holes; departure rows may be added to a table that stays a real table.
 
 **What do I see in Firefox, when motion is reduced, or when JavaScript is off?**  
-Lacking CSS scroll-driven animations (as in Firefox today), or if reduced motion is on, the [scroll motion](https://8b.com/templates/animated/) and smooth wheel stop, and the route, tickets and departures appear laid out, the day window on its first photo. Firefox keeps the opening load-in and loops, and the nav hides on scroll. With JavaScript off, the narrow-screen menu button opens nothing.
+Lacking CSS scroll-driven animations (as in Firefox today), or if reduced motion is on, the scroll motion of this [animated website](https://8b.com/templates/animated/) for a tour operator and smooth wheel stop, and the route, tickets and departures appear laid out, the day window on its first photo. Firefox keeps the opening load-in and loops, and the nav hides on scroll. With JavaScript off, the narrow-screen menu button opens nothing.
 
 ## Is it the right base?
 
@@ -76,6 +76,15 @@ Choose it for dated departures at a price per person; there is no booking engine
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/travel-agency-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

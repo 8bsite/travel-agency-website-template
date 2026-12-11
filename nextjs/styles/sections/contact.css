@@ -1,0 +1,21 @@
+/* section:contact: from the HTML version's <style data-8b-part="section:contact"> block */
+@layer template.sections {
+#contact { padding: var(--space-2) var(--space-1); background: var(--color-5); }
+#contact .ct__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: start; max-width: 80rem; margin: 0 auto; }
+#contact .ct__intro { display: grid; gap: 1.5rem; }
+#contact .ct__photo { aspect-ratio: 16 / 11; margin-top: 1rem; }
+#contact .ct__office { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2rem; }
+#contact .ct__office dt { color: var(--color-6); margin-bottom: 0.3rem; }
+#contact .ct__office a { overflow-wrap: anywhere; }
+#contact .ct__form { rotate: 1deg; }
+#contact .ct__form .m-surface__body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.25rem; }
+#contact .ct__form .m-text-5 { grid-column: 1 / -1; }
+#contact .ct__wide { grid-column: 1 / -1; }
+#contact .ct__send { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+#contact .ct__status { font-weight: 600; }
+@media (max-width: 860px) {
+  #contact .ct__grid { grid-template-columns: 100%; }
+  #contact .ct__form .m-surface__body { grid-template-columns: 100%; }
+  #contact .ct__office { grid-template-columns: 100%; }
+}
+}

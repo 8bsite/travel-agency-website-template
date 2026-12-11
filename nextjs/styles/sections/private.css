@@ -1,0 +1,18 @@
+/* section:private: from the HTML version's <style data-8b-part="section:private"> block */
+@layer template.sections {
+#private { position: relative; padding: var(--space-2) 0; background: var(--color-1); overflow: clip; }
+#private .pv__stage { position: relative; display: grid; place-items: center; min-height: min(56rem, 115vh); }
+#private .pv__photo { position: absolute; inset: 0 var(--space-1); border-radius: var(--radius-1); overflow: hidden; }
+#private .pv__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 92%; }
+#private .pv__ribbon { position: absolute; left: -10%; right: -10%; top: 12%; height: 3.4rem; background-color: var(--color-3); background-image: linear-gradient(45deg, transparent 37%, var(--color-2) 37% 63%, transparent 63%), linear-gradient(-45deg, transparent 37%, var(--color-2) 37% 63%, transparent 63%); background-size: 1.6rem 1.6rem; background-position: 0 center; background-repeat: repeat-x; transform: rotate(7deg); }
+#private .pv__band { position: relative; z-index: 2; width: 116%; margin-top: -16%; padding: clamp(2rem, 4vw, 3.25rem) 18%; background: var(--color-2); color: var(--color-3); transform: rotate(-5deg); box-shadow: var(--shadow-1); }
+#private .pv__inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.25rem 3rem; align-items: end; max-width: 72rem; margin: 0 auto; }
+#private .pv__inner .m-text-2 { font-size: clamp(2rem, 4.4vw, 4rem); }
+#private .pv__side { display: grid; gap: 1.25rem; justify-items: start; }
+@media (max-width: 860px) {
+  #private .pv__stage { min-height: 46rem; }
+  #private .pv__band { margin-top: -22%; padding: 2rem 12%; }
+  #private .pv__inner { grid-template-columns: 100%; }
+  #private .pv__ribbon { top: 8%; height: 2.6rem; }
+}
+}

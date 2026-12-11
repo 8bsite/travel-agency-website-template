@@ -1,0 +1,22 @@
+/* section:day: from the HTML version's <style data-8b-part="section:day"> block */
+@layer template.sections {
+#day { padding: var(--space-2) var(--space-1); background: var(--color-1); }
+#day .dy__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+#day .dy__stage { position: sticky; top: 15vh; height: 70vh; }
+#day .dy__window { height: 100%; }
+#day .dy__view { position: absolute; inset: 0; width: 100%; height: 100%; }
+#day .dy__view:nth-child(1) { z-index: 3; }
+#day .dy__view:nth-child(2) { z-index: 2; }
+#day .dy__view:nth-child(3) { z-index: 1; }
+#day .dy__copy { display: grid; gap: 1.5rem; }
+#day .dy__steps { display: grid; }
+#day .dy__step { position: relative; display: grid; align-content: center; gap: 0.9rem; min-height: 62vh; padding: 2.5rem 0; }
+#day .dy__time { color: var(--color-6); font-size: clamp(2rem, 3.6vw, 3rem); }
+#day .dy__rule { display: block; height: 0.35rem; width: 100%; max-width: 26rem; border-radius: var(--radius-2); background: var(--color-6); transform-origin: 0 50%; }
+@media (max-width: 860px) {
+  #day .dy__grid { grid-template-columns: 100%; gap: 0; }
+  #day .dy__stage { top: 0.75rem; height: 28vh; z-index: 2; }
+  #day .dy__copy { padding-top: 2.5rem; }
+  #day .dy__step { min-height: 52vh; align-content: end; }
+}
+}

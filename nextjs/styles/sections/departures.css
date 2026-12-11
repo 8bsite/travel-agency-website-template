@@ -1,0 +1,28 @@
+/* section:departures: from the HTML version's <style data-8b-part="section:departures"> block */
+@layer template.sections {
+#departures { padding: var(--space-2) var(--space-1); background: var(--color-5); }
+#departures .dp__bars { margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-1)) var(--space-2); }
+#departures .dp__head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem 4rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+#departures .dp__sheet { max-width: 78rem; margin: 0 auto; rotate: -0.6deg; }
+#departures table { width: 100%; border-collapse: collapse; }
+#departures th { text-align: left; padding: 0 0.75rem 0.9rem; border-bottom: 3px solid var(--color-3); }
+#departures td { padding: 1.05rem 0.75rem; border-bottom: 1px dashed var(--color-3); vertical-align: middle; }
+#departures tbody tr:last-child td { border-bottom: 0; }
+#departures .dp__line { font-size: clamp(1.05rem, 1.6vw, 1.35rem); }
+#departures .dp__price { font-weight: 700; white-space: nowrap; }
+#departures .dp__go { text-align: right; }
+#departures .dp__note { max-width: 78rem; margin: 2rem auto 0; }
+@media (max-width: 760px) {
+  #departures .dp__head { grid-template-columns: 100%; }
+  #departures thead { display: none; }
+  #departures table, #departures tbody, #departures tr, #departures td { display: block; }
+  #departures tr { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; padding: 1rem 0; border-bottom: 1px dashed var(--color-3); }
+  #departures tbody tr:last-child { border-bottom: 0; }
+  #departures td { padding: 0; border: 0; }
+  #departures .dp__line { grid-column: 1 / -1; }
+  #departures .dp__go { grid-column: 2; grid-row: 2 / 4; align-self: center; }
+}
+@media (max-width: 389px) {
+  #departures .dp__head .m-text-2 { font-size: min(2.4rem, 10vw); }
+}
+}

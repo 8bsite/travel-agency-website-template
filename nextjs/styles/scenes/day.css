@@ -1,0 +1,19 @@
+/* scene:day: from the HTML version's <style data-8b-part="scene:day"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #day .dy__view:nth-child(1) { z-index: 1; }
+  [data-8b-live] #day .dy__view:nth-child(3) { z-index: 3; }
+}
+}
+@layer template.scenes {
+[data-8b-live] #day, [data-8b-live] #day .dy__steps > .dy__step > .dy__rule, [data-8b-live] #day .m-window > img:is(:nth-of-type(2), :nth-of-type(3)) { animation-timeline: --day-t1; animation-fill-mode: both; }
+[data-8b-live] #day { timeline-scope: --day-t1; animation-name: day-day-backgroundcolor; animation-range: cover 38vh cover calc(75% - 43vh); animation-timing-function: linear; }
+[data-8b-live] #day .dy__steps { view-timeline: --day-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #day .dy__steps > .dy__step > .dy__rule { animation-name: day-span-dy-rule-scale; animation-range: cover calc(1.7858% + 35.7142% * var(--i) + 36.0714vh - 38.5714vh * var(--i)) cover calc(21.4286% + 35.7142% * var(--i) + 14.8571vh - 38.5713vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); transform: none; }
+[data-8b-live] #day .m-window > img:is(:nth-of-type(2), :nth-of-type(3)) { animation-name: day-img-dy-view-clippath; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+[data-8b-live] #day .m-window > img:nth-of-type(2) { animation-range: cover calc(26.7857% + 9.0714vh) cover calc(40.3572% - 5.5858vh); }
+[data-8b-live] #day .m-window > img:nth-of-type(3) { animation-range: cover calc(62.5% - 29.5vh) cover calc(76.0714% - 44.1571vh); }
+@keyframes day-day-backgroundcolor { 0% { background-color: var(--color-1); animation-timing-function: linear(0, 0.0494, 0.0975, 0.1444, 0.19, 0.2344, 0.2775, 0.3194, 0.36, 0.3994, 0.4375, 0.4744, 0.51, 0.5444, 0.5775, 0.6094, 0.64, 0.6694, 0.6975, 0.7244, 0.75, 0.7744, 0.7975, 0.8194, 0.84, 0.8594, 0.8775, 0.8944, 0.91, 0.9244, 0.9375, 0.9494, 0.96, 0.9694, 0.9775, 0.9844, 0.99, 0.9944, 0.9975, 0.9994, 1); } 1.4286% { background-color: var(--color-1); } 33.3333% { background-color: var(--color-1); } 52.381% { background-color: var(--color-5); } 80.9524% { background-color: var(--color-5); } 100% { background-color: var(--color-3); } }
+@keyframes day-span-dy-rule-scale { 0% { scale: 0 1; } 0.002% { scale: 0.0011 1; } 100% { scale: 1; } }
+@keyframes day-img-dy-view-clippath { 0% { clip-path: inset(100% 0% 0%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
+}

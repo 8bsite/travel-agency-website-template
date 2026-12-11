@@ -1,0 +1,22 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #opening .op__view { z-index: 3; will-change: clip-path; }
+}
+}
+@layer template.scenes {
+[data-8b-live] #opening { timeline-scope: --opening-t1; }
+[data-8b-live] #opening .op__two { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #opening .op__photo, [data-8b-live] #opening-title > span:nth-of-type(-n+2), [data-8b-live] #opening .m-bars__run, [data-8b-live] #opening .op__shade { animation-timeline: --opening-t1; animation-fill-mode: both; }
+[data-8b-live] #opening .op__photo { animation-name: opening-img-op-photo-translate; animation-range: cover 0% cover 100vh; animation-timing-function: linear; transform: none; }
+[data-8b-live] #opening-title > span:nth-of-type(-n+2) { animation-range: cover 0% cover 70vh; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); transform: none; }
+[data-8b-live] #opening .m-bars__run { animation-name: opening-span-m-bars-run-translate; animation-range: cover 0% cover 60vh; animation-timing-function: linear; transform: none; }
+[data-8b-live] #opening .op__shade { animation-name: opening-div-op-shade-opacity; animation-range: cover 20vh cover 100vh; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
+@keyframes opening-img-op-photo-translate { 0% { translate: 0px 0px; } 100% { translate: -9% var(--opening-lift, 0px); } }
+@keyframes opening-span-op-line-translate { 0% { translate: 0px 0px; } 100% { translate: -28vw 0px; } }
+@keyframes opening-span-op-line-translate-2 { 0% { translate: 0px 0px; } 100% { translate: 28vw 0px; } }
+@keyframes opening-span-m-bars-run-translate { 0% { translate: 0px 0px; } 100% { translate: -10% 0px; } }
+@keyframes opening-div-op-shade-opacity { 0% { opacity: 1; } 100% { opacity: 0; } }
+[data-8b-live] #opening-title > span:nth-of-type(1) { animation-name: opening-span-op-line-translate; }
+[data-8b-live] #opening-title > span:nth-of-type(2) { animation-name: opening-span-op-line-translate-2; }
+}

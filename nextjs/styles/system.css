@@ -1,0 +1,41 @@
+/* system: from the HTML version's <style data-8b-part="system"> block */
+@layer template.atoms {
+.m-text { font-family: var(--font-2); font-size: 1.0625rem; font-weight: 400; line-height: 1.55; letter-spacing: 0; text-transform: none; font-style: normal; }
+.m-text-2 { font-family: var(--font-1); font-stretch: 140%; font-size: clamp(2.4rem, 6.2vw, 5.4rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.035em; text-transform: uppercase; font-style: normal; }
+.m-text-3 { font-family: var(--font-2); font-size: 0.8125rem; font-weight: 700; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; font-style: normal; }
+.m-text-4 { font-family: var(--font-2); font-size: clamp(1.15rem, 1.6vw, 1.375rem); font-weight: 500; line-height: 1.42; letter-spacing: -0.005em; text-transform: none; font-style: normal; }
+.m-text-5 { font-family: var(--font-1); font-stretch: 140%; font-size: clamp(1.2rem, 1.9vw, 1.6rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; font-style: normal; }
+
+.m-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.6rem; border: 0; border-radius: var(--radius-2); background: var(--color-6); color: var(--color-3); font-family: var(--font-1); font-stretch: 140%; font-size: 0.875rem; font-weight: 700; line-height: 1; letter-spacing: 0; text-transform: uppercase; text-decoration: none; overflow: hidden; cursor: pointer; isolation: isolate; }
+.m-btn__label { position: relative; display: block; padding: 0.2em 0; }
+.m-btn__label::after { content: attr(data-label); position: absolute; left: 0; top: 0.2em; transform: translateX(calc(-100% - 2.2rem)); }
+@media (hover: hover) {
+  .m-btn__label, .m-btn__label::after { transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1); }
+  .m-btn:hover .m-btn__label { transform: translateX(calc(100% + 2.2rem)); }
+}
+.m-btn-2:focus-visible { outline-color: var(--color-3); }
+.m-btn-2 { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.6rem; border: 0; border-radius: var(--radius-2); background: var(--color-3); color: var(--color-2); font-family: var(--font-1); font-stretch: 140%; font-size: 0.875rem; font-weight: 700; line-height: 1; letter-spacing: 0; text-transform: uppercase; text-decoration: none; overflow: hidden; cursor: pointer; isolation: isolate; }
+@media (hover: hover) {
+  .m-btn-2:hover .m-btn__label { transform: translateX(calc(100% + 2.2rem)); }
+}
+.m-link { color: inherit; font-weight: 600; text-decoration: none; background-image: repeating-linear-gradient(105deg, currentColor 0 0.4em, transparent 0.4em 0.7em); background-size: 100% 0.14em; background-repeat: no-repeat; background-position: 0 100%; padding-bottom: 0.18em; }
+@media (hover: hover) {
+  .m-link { transition: background-position 0.6s linear; background-size: 200% 0.14em; }
+  .m-link:hover { background-position: -100% 100%; }
+}
+.m-surface { position: relative; background: var(--color-2); color: var(--color-3); border-radius: var(--radius-3); box-shadow: var(--shadow-1); padding: 1.6rem 0; }
+.m-surface::before, .m-surface::after { content: ""; position: absolute; left: 0; right: 0; height: 0.95rem; background-color: var(--color-3); background-image: linear-gradient(45deg, transparent 37%, var(--color-2) 37% 63%, transparent 63%), linear-gradient(-45deg, transparent 37%, var(--color-2) 37% 63%, transparent 63%); background-size: 1.1rem 1.1rem; background-position: 0.2rem center; background-repeat: repeat-x; }
+.m-surface::before { top: 0.35rem; }
+.m-surface::after { bottom: 0.35rem; }
+.m-surface__body { padding: 1.4rem clamp(1.25rem, 2.6vw, 2.25rem); }
+.m-surface :focus-visible { outline-color: var(--color-3); }
+.m-field { display: grid; gap: 0.4rem; }
+.m-field input, .m-field select, .m-field textarea { width: 100%; min-height: 3rem; padding: 0.7rem 1rem; border: 2px solid var(--color-3); border-radius: var(--radius-3); background: transparent; color: var(--color-3); font-family: var(--font-2); font-size: 1rem; line-height: 1.4; }
+.m-field textarea { min-height: 7rem; resize: vertical; }
+.m-field :focus-visible { outline: 3px solid var(--color-3); outline-offset: 2px; }
+.m-window { position: relative; border: 0.5rem solid var(--color-6); border-radius: var(--radius-1); background: var(--color-3); overflow: hidden; }
+.m-window img { width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--radius-1) - 0.5rem); }
+.m-bars { position: relative; height: clamp(2.6rem, 5vw, 4rem); overflow: hidden; }
+.m-bars__run { position: absolute; inset: 0 -12%; display: block; }
+.m-bars__track { position: absolute; top: 18%; bottom: 18%; left: 0; width: calc(100% + 13.5rem); display: block; transform: skewX(-9deg); background-image: repeating-linear-gradient(90deg, var(--color-2) 0 1.7rem, transparent 1.7rem 4.5rem, var(--color-3) 4.5rem 6.2rem, transparent 6.2rem 9rem, var(--color-4) 9rem 10.7rem, transparent 10.7rem 13.5rem); }
+}

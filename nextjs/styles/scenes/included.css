@@ -1,0 +1,25 @@
+/* scene:included: from the HTML version's <style data-8b-part="scene:included"> block */
+@layer template.scenes {
+[data-8b-live] { --ease-640c4e: linear(0, 0.1444, 0.278, 0.4011, 0.514, 0.6172, 0.711, 0.7958, 0.872, 0.9399, 1, 1.0526, 1.098, 1.1367, 1.169, 1.1953, 1.216, 1.2314, 1.242, 1.2481, 1.25, 1.2482, 1.243, 1.2348, 1.224, 1.2109, 1.196, 1.1796, 1.162, 1.1437, 1.125, 1.1063, 1.088, 1.0704, 1.054, 1.0391, 1.026, 1.0152, 1.007, 1.0018, 1); --ease-power3-inout: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.0019, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0457, 0.0648, 0.0892, 0.1201, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9543, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9998, 1, 1, 1); }
+[data-8b-live] #included .in__ticket { view-timeline: --included-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #included .in__list > li:nth-of-type(-n+6) > .in__hole { animation-name: included-span-in-hole-scale; animation-timing-function: var(--ease-640c4e); }
+[data-8b-live] #included .in__list > li:nth-of-type(-n+6) > .in__hole, [data-8b-live] #included .in__stub { animation-timeline: --included-t1; animation-fill-mode: both; transform: none; }
+[data-8b-live] #included .in__list > li:nth-of-type(1) > .in__hole { animation-range: cover 22vh cover calc(12.963% + 18.3704vh); }
+[data-8b-live] #included .in__list > li:nth-of-type(2) > .in__hole { animation-range: cover calc(3.3333% + 21.0667vh) cover calc(16.2963% + 17.437vh); }
+[data-8b-live] #included .in__list > li:nth-of-type(3) > .in__hole { animation-range: cover calc(6.6667% + 20.1333vh) cover calc(19.6296% + 16.5037vh); }
+[data-8b-live] #included .in__list > li:nth-of-type(4) > .in__hole { animation-range: cover calc(10% + 19.2vh) cover calc(22.963% + 15.5704vh); }
+[data-8b-live] #included .in__list > li:nth-of-type(5) > .in__hole { animation-range: cover calc(13.3333% + 18.2667vh) cover calc(26.2963% + 14.637vh); }
+[data-8b-live] #included .in__list > li:nth-of-type(6) > .in__hole { animation-range: cover calc(16.6667% + 17.3333vh) cover calc(29.6296% + 13.7037vh); }
+[data-8b-live] #included .in__stub { animation-range: cover calc(20.3704% + 16.2963vh) cover calc(50% + 8vh); animation-timing-function: var(--ease-power3-inout), cubic-bezier(0.76, 0, 0.24, 1); }
+@keyframes included-span-in-hole-scale { 0% { scale: 0; } 0.002% { scale: 0.0017; } 100% { scale: 1; } }
+@keyframes included-div-m-surface-translate-d { 0% { translate: var(--included-stub-x, 0px) 0px; } 100% { translate: 0px 1.5rem; } }
+@keyframes included-div-m-surface-translate-m { 0% { translate: 0px var(--included-stub-y, 0px); } 100% { translate: 0px 0.5rem; } }
+@keyframes included-div-m-surface-rotate-d { 0% { rotate: 0deg; } 100% { rotate: 4deg; } }
+@keyframes included-div-m-surface-rotate-m { 0% { rotate: 0deg; } 100% { rotate: 2.5deg; } }
+@media (min-width: 861px) {
+  [data-8b-live] #included .in__stub { animation-name: included-div-m-surface-translate-d, included-div-m-surface-rotate-d; }
+}
+@media (max-width: 860px) {
+  [data-8b-live] #included .in__stub { animation-name: included-div-m-surface-translate-m, included-div-m-surface-rotate-m; }
+}
+}
