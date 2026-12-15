@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Binario Tre` is 11.
 - The h1 is sized from style="--len:12" and the footer wordmark from style="--len:11", the number of characters of the longer title line ("Slow trains." and "Three stops." are 12 each) and of "Binario Tre"; update them when the words change, or the type overflows or leaves gaps.
 - The opening photo exists twice, once full-bleed and once in the carriage window; the opening script clips the full-bleed layer to the window photo's moving box, so change both images together and keep the window photo's box and rounded corners in the CSS.
@@ -57,9 +57,9 @@ All demo text, never to be invented:
 - Without JavaScript the menu button cannot open the panel (on wide screens the nav links are visible), the enquiry form reloads the page instead of showing the thank-you line, and the day section shows only its first photo.
 - The enquiry form sends nothing: connect a form service or your booking system before publishing.
 - The opening clips a full-screen layer on every scroll update to land on the window photo; it is the heaviest effect on the page.
-- Without scroll-driven animation support (Firefox today) the page shows its finished layout: the tickets in place, the stops open, the day section olive on its first photo; only the opening load-in, the landscape drift and the sleeper-bar loop still play. With reduced motion on, nothing moves on its own; the nav still hides on scroll down.
+- Without scroll-driven animation support (older browsers) the page shows its finished layout: the tickets in place, the stops open, the day section olive on its first photo; only the opening load-in, the landscape drift and the sleeper-bar loop still play. With reduced motion on, nothing moves on its own; the nav still hides on scroll down.
 - The seats-left column is plain text; it does not update from a booking system.
 - The opening photo is one 1600 px wide image with no srcset, used for both the full-bleed layer and the window, so phones load the large file.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Binario Tre left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Binario Tre left only in class names.

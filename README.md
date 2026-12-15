@@ -10,7 +10,7 @@ This travel agency website template is a single page for a small group tour oper
 
 <p align="center"><a href="https://8bsite.github.io/travel-agency-website-template/"><img src="previews/scroll.gif" alt="Travel agency website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -65,8 +65,8 @@ No. The form as delivered only validates the fields and displays a thank-you lin
 **What has to stay when I change the text?**  
 Leave alone every id, the gate script, the class names AGENTS.md lists and the data-8b-part, data-8b-motion, data-8b-section and data-8b-items attributes. The two --len values count the characters of the longer title line and the wordmark. The CSS times exactly four tickets, three stops and six ticket holes; departure rows may be added to a table that stays a real table.
 
-**What do I see in Firefox, when motion is reduced, or when JavaScript is off?**  
-Lacking CSS scroll-driven animations (as in Firefox today), or if reduced motion is on, the scroll motion of this [animated website](https://8b.com/templates/animated/) for a tour operator and smooth wheel stop, and the route, tickets and departures appear laid out, the day window on its first photo. Firefox keeps the opening load-in and loops, and the nav hides on scroll. With JavaScript off, the narrow-screen menu button opens nothing.
+**What do I see in older browsers, when motion is reduced, or when JavaScript is off?**  
+Lacking CSS scroll-driven animations (older browsers), or if reduced motion is on, the scroll motion of this [animated website](https://8b.com/templates/animated/) for a tour operator and smooth wheel stop, and the route, tickets and departures appear laid out, the day window on its first photo. Older browsers keep the opening load-in and loops, and the nav hides on scroll. With JavaScript off, the narrow-screen menu button opens nothing.
 
 ## Is it the right base?
 
@@ -88,9 +88,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 102 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 102 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 85 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 85 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 
