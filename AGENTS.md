@@ -22,7 +22,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - The departures table is a real table with header cells and a visually hidden caption; keep that markup when adding rows.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #465016 (olive: page ground, nav bar, opening plate, route, hosts, what-is-included section, private hire and footer grounds, and the first ground of the day section), `--color-2` #e6dcbf (cream: body text on dark grounds, ticket and form surfaces, the filled part of the route rail, cream sleeper bars), `--color-3` #1d2209 (near-black: journeys and FAQ grounds, text on cream tickets, dark buttons, hard offset shadows, the last ground of the day section), `--color-4` #5f6834 (lighter olive: route rail, FAQ dividers, and sleeper bars), `--color-5` #4a2f14 (brown: carriage screen, departures and contact grounds, and the middle ground of the day section), `--color-6` #d49a3a (amber: filled buttons, window frames, the route marker, entry times in the day section, rules, focus outlines); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, phone, email, form): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).
